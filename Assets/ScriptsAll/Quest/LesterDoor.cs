@@ -3,43 +3,48 @@ using FMOD.Studio;
 using System.Collections;
 using UnityEngine;
 
+// Opens the Lester door without teleporting/ungrounding the real player.
+// Closing is called by NPC_Dialogue before it completes Q2 and unlocks controls.
 public class LesterDoor : MonoBehaviour
 {
     public PlayerController player;
-    public Transform retreatPoint;
-
+    public Transform retreatPoint; // Legacy field: intentionally UNUSED (unsafe when below floor).
     [SerializeField] private Transform door;
 
     [Header("FMOD")]
     [SerializeField] private EventReference knockSound;
     [SerializeField] private EventReference doorSoundEvent;
 
-    private EventInstance doorSoundInstance;
-
     [SerializeField] private NPC_Dialogue lester;
-
-    [Header("Система Камер")]
+    [Header("Dialogue Cameras")]
     public DialogueCameraSystem cameraSystem;
+
+    [Header("Door Movement")]
+    [SerializeField, Min(0.1f)] private float doorOpenTime = 1f;
+    [SerializeField, Min(0.1f)] private float doorCloseTime = 1f;
+    [SerializeField, Min(0f)] private float waitBeforeOpen = 2f;
 
     private Quaternion closedRotation;
     private Quaternion openRotation;
+    private bool sequenceStarted;
+    private bool doorOpened;
+    private GameObject danielModel;
+    private bool danielOriginalActive;
+    private DialogueManager currentDialogue;
+    private DialogueCameraSystem previousCameraSystem;
 
     public void Interact()
     {
-        OptionalPhoneQuestController phone =
-            FindFirstObjectByType<
-                OptionalPhoneQuestController>();
+        if (sequenceStarted || player == null || door == null || lester == null) return;
+        if (QuestManagerV2.Instance == null || !QuestManagerV2.Instance.IsQuestActive("Q2")) return;
 
-        if (phone != null)
-        {
-            phone.CancelIfUnanswered();
-        }
+        OptionalPhoneQuestController phone = FindFirstObjectByType<OptionalPhoneQuestController>();
+        if (phone != null) phone.CancelIfUnanswered();
 
+        sequenceStarted = true;
         gameObject.tag = "Untagged";
-
         closedRotation = door.localRotation;
-        openRotation = closedRotation * Quaternion.Euler(0, -90, 0);
-
+        openRotation = closedRotation * Quaternion.Euler(0f, -90f, 0f);
         StartCoroutine(OpenDoor());
     }
 
@@ -47,92 +52,85 @@ public class LesterDoor : MonoBehaviour
     {
         player.SetCanMove(false);
         player.isCinematic = true;
+        // CRITICAL: Leave CharacterController enabled and DO NOT move to retreatPoint.
+        // That legacy move can place the player under the corridor floor.
 
-        CharacterController cc = player.transform.GetComponent<CharacterController>();
-
-        if (cc)
-            cc.enabled = false;
-
-        player.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
-        player.SetRotation(0f, 0f);
-
-        float elapsed = 0f;
-
-        Vector3 startPos = player.transform.position;
-
-        while (elapsed < 1.5f)
-        {
-            player.transform.position = Vector3.Lerp(
-                startPos,
-                retreatPoint.position,
-                elapsed / 1.5f
-            );
-
-            elapsed += Time.deltaTime;
-
-            yield return null;
-        }
-
-        player.transform.position = retreatPoint.position;
-
-        if (!knockSound.IsNull)
-        {
-            RuntimeManager.PlayOneShotAttached(knockSound, gameObject);
-        }
-
-        yield return new WaitForSeconds(2f);
-
-        if (!doorSoundEvent.IsNull)
-        {
-            doorSoundInstance = RuntimeManager.CreateInstance(doorSoundEvent);
-
-            RuntimeManager.AttachInstanceToGameObject(
-                doorSoundInstance,
-                door
-            );
-
-            doorSoundInstance.start();
-
-            doorSoundInstance.setParameterByName("Door", 0f);
-
-            yield return new WaitForSeconds(0.15f);
-
-            doorSoundInstance.setParameterByName("Door", 1f);
-        }
-
-        float t = 0f;
-
-        while (t < 1f)
-        {
-            t += Time.deltaTime / 1f;
-
-            door.localRotation = Quaternion.Slerp(
-                closedRotation,
-                openRotation,
-                t
-            );
-
-            yield return null;
-        }
-
-        door.localRotation = openRotation;
-
-        if (doorSoundInstance.isValid())
-        {
-            doorSoundInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-            doorSoundInstance.release();
-        }
+        PlayKnock();
+        yield return new WaitForSeconds(waitBeforeOpen);
+        yield return RotateDoor(closedRotation, openRotation, doorOpenTime, true);
+        doorOpened = true;
 
         if (cameraSystem != null)
         {
+            currentDialogue = FindFirstObjectByType<DialogueManager>();
+            if (currentDialogue != null)
+            {
+                previousCameraSystem = currentDialogue.currentCameraSystem;
+                currentDialogue.currentCameraSystem = cameraSystem;
+            }
             cameraSystem.StartDialogue();
-
-            QuestEvents.Instance.DanielsModel.SetActive(true);
         }
 
-        if (lester != null)
+        if (QuestEvents.Instance != null)
         {
-            lester.TriggerDialogue();
+            danielModel = QuestEvents.Instance.DanielsModel;
+            if (danielModel != null && danielModel != player.gameObject)
+            {
+                danielOriginalActive = danielModel.activeSelf;
+                danielModel.SetActive(true);
+            }
+        }
+        lester.TriggerDialogue();
+    }
+
+    // Called only after DialogueManager.IsDialogueActive() becomes false.
+    public IEnumerator CloseAfterDialogue()
+    {
+        if (!sequenceStarted || !doorOpened) yield break;
+        if (cameraSystem != null) cameraSystem.EndDialogue();
+        if (currentDialogue != null) currentDialogue.currentCameraSystem = previousCameraSystem;
+
+        yield return RotateDoor(door.localRotation, closedRotation, doorCloseTime, false);
+        door.localRotation = closedRotation;
+        doorOpened = false;
+
+        if (danielModel != null && danielModel != player.gameObject)
+            danielModel.SetActive(danielOriginalActive);
+
+        Debug.Log("[LesterDoor] Door closed; safe to complete Q2 and restore movement.", this);
+    }
+
+    private void PlayKnock()
+    {
+        if (!knockSound.IsNull)
+            RuntimeManager.PlayOneShotAttached(knockSound, gameObject);
+    }
+
+    private IEnumerator RotateDoor(Quaternion from, Quaternion to, float duration, bool opening)
+    {
+        EventInstance instance = default;
+        if (!doorSoundEvent.IsNull)
+        {
+            instance = RuntimeManager.CreateInstance(doorSoundEvent);
+            RuntimeManager.AttachInstanceToGameObject(instance, door);
+            instance.setParameterByName("Door", opening ? 1f : 0f);
+            instance.start();
+        }
+
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            float a = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / duration));
+            door.localRotation = Quaternion.Slerp(from, to, a);
+            yield return null;
+        }
+        door.localRotation = to;
+
+        if (instance.isValid())
+        {
+            instance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            instance.release();
         }
     }
 }

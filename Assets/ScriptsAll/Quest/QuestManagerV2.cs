@@ -430,4 +430,37 @@ public class QuestManagerV2 : MonoBehaviour
 
         return true;
     }
+
+    // Add INSIDE the QuestManagerV2 class (before its final closing brace).
+// This is DEV ONLY. It completes QuestData targets through the existing ProcessAction path.
+// It does not simulate physical scene effects or quest-specific cutscenes.
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+public bool DebugCompleteCurrentQuest()
+{
+    if (!sequenceStarted || isAdvancingQuest ||
+        questSequence == null || currentQuestIndex < 0 ||
+        currentQuestIndex >= questSequence.Count)
+        return false;
+
+    QuestData quest = questSequence[currentQuestIndex];
+    if (quest == null || !quest.isActive || quest.targetID == null ||
+        quest.targetID.Count == 0)
+        return false;
+
+    foreach (string target in new List<string>(quest.targetID))
+        ProcessAction(target, quest.type, true);
+
+    if (!quest.isCompleted)
+    {
+        Debug.LogWarning("[QuestDebug] Quest was not completed; check target count / requiredAmount.");
+        return false;
+    }
+
+    AdvanceCompletedQuest(); // Normal next-quest UI and ActivateNextQuest path.
+    Debug.Log("[QuestDebug] Fast-completed " + quest.questID +
+              ". Visual and world-state events may be missing!");
+    return true;
+}
+#endif
+
 }

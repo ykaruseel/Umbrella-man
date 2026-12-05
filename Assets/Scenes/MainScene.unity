@@ -5712,6 +5712,90 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 757913140}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &18362202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 18362204}
+  - component: {fileID: 18362203}
+  m_Layer: 0
+  m_Name: DebugQuestConsole
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &18362203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18362202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86846bb885c288949aaff0f5429e70ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  disableIntroWhenJumping:
+  - {fileID: 937879439}
+  - {fileID: 1734494598}
+  checkpoints:
+  - label: Talk to Lester
+    questID: Q2
+    playerSpawn: {fileID: 35276690}
+    enableObjects: []
+    disableObjects: []
+    placeObjects: []
+    onPrepared:
+      m_PersistentCalls:
+        m_Calls: []
+  - label: Talk to Old Margot
+    questID: Q_MARGOT
+    playerSpawn: {fileID: 1689867947}
+    enableObjects: []
+    disableObjects: []
+    placeObjects: []
+    onPrepared:
+      m_PersistentCalls:
+        m_Calls: []
+  - label: Talk to Old Man
+    questID: Q_OLD_MAN
+    playerSpawn: {fileID: 531050730}
+    enableObjects: []
+    disableObjects: []
+    placeObjects: []
+    onPrepared:
+      m_PersistentCalls:
+        m_Calls: []
+  walkableFloorLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  probeHeight: 2
+  probeDistance: 6
+  toggleKey: 289
+--- !u!4 &18362204
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 18362202}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.52382535, y: -13.160798, z: -26.94852}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 35276690}
+  - {fileID: 1689867947}
+  - {fileID: 531050730}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &18650241
 GameObject:
   m_ObjectHideFlags: 0
@@ -6618,6 +6702,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 32935629}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &35276689
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 35276690}
+  m_Layer: 0
+  m_Name: DebugSpawn_Lester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &35276690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35276689}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.12, y: 14.16, z: -8.905}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 18362204}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &35346881
 GameObject:
   m_ObjectHideFlags: 0
@@ -20908,6 +21023,8 @@ MonoBehaviour:
   - {fileID: 597773164}
   bRollChancePercent: 40
   minLinesBetweenBRoll: 3
+  useHardCuts: 1
+  brain: {fileID: 1408144448}
 --- !u!4 &177506521
 Transform:
   m_ObjectHideFlags: 0
@@ -63626,6 +63743,7 @@ MonoBehaviour:
       Data4: -1040821612
     Path: event:/knocking
   endDemoAfterLester: 1
+  lesterDoorToClose: {fileID: 0}
 --- !u!1001 &385403068
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66202,6 +66320,7 @@ MonoBehaviour:
       Data4: 0
     Path: 
   endDemoAfterLester: 1
+  lesterDoorToClose: {fileID: 0}
 --- !u!195 &396543330
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -66732,6 +66851,8 @@ MonoBehaviour:
   - {fileID: 2016823481}
   bRollChancePercent: 100
   minLinesBetweenBRoll: 3
+  useHardCuts: 1
+  brain: {fileID: 1408144448}
 --- !u!1001 &407342241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -79240,6 +79361,9 @@ MonoBehaviour:
     Path: event:/doors/door_open
   lester: {fileID: 1981603758}
   cameraSystem: {fileID: 177506520}
+  doorOpenTime: 1
+  doorCloseTime: 1
+  waitBeforeOpen: 2
 --- !u!114 &504078566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85967,6 +86091,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 529194290}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &531050729
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 531050730}
+  m_Layer: 0
+  m_Name: DebugSpawn_OldMan
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &531050730
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531050729}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 1.783, y: 0.722, z: 4.683}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 18362204}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1001 &532317307
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -95980,6 +96135,7 @@ MonoBehaviour:
       Data4: 0
     Path: 
   endDemoAfterLester: 1
+  lesterDoorToClose: {fileID: 0}
 --- !u!195 &567076521
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -164889,21 +165045,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4330088903915663296, guid: a055e466a7002514e8db9de28b68e903,
-        type: 3}
-      propertyPath: looping
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4330088903915663296, guid: a055e466a7002514e8db9de28b68e903,
-        type: 3}
-      propertyPath: InitialModule.startSpeed.scalar
-      value: 4.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4409011625575948860, guid: a055e466a7002514e8db9de28b68e903,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5878142233136804078, guid: 7c4bb9b6288baf344987f64fa54a0d52,
         type: 3}
       propertyPath: m_Name
@@ -164962,6 +165103,21 @@ PrefabInstance:
     - target: {fileID: 7036836734124335007, guid: 7c4bb9b6288baf344987f64fa54a0d52,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330088903915663296, guid: a055e466a7002514e8db9de28b68e903,
+        type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330088903915663296, guid: a055e466a7002514e8db9de28b68e903,
+        type: 3}
+      propertyPath: InitialModule.startSpeed.scalar
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4409011625575948860, guid: a055e466a7002514e8db9de28b68e903,
+        type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -195326,6 +195482,7 @@ MonoBehaviour:
       Data4: 0
     Path: 
   endDemoAfterLester: 1
+  lesterDoorToClose: {fileID: 0}
 --- !u!23 &1043891063
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -235700,7 +235857,7 @@ Transform:
   m_GameObject: {fileID: 1283341568}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.6108823, y: 1.1221006, z: -0.001185894}
+  m_LocalPosition: {x: -4.6108823, y: 1.409, z: -0.001185894}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -303299,6 +303456,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0052366704, y: 0.03857084, z: 0.04538127}
   m_Center: {x: 0.00261833, y: -0.019285401, z: 0.022690624}
+--- !u!1 &1689867946
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1689867947}
+  m_Layer: 0
+  m_Name: DebugSpawn_Margot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1689867947
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689867946}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -7.812, y: 9.53, z: -7.821}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 18362204}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &1689943060
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -365695,6 +365883,7 @@ MonoBehaviour:
       Data4: 0
     Path: 
   endDemoAfterLester: 0
+  lesterDoorToClose: {fileID: 504078565}
 --- !u!1 &1983510714
 GameObject:
   m_ObjectHideFlags: 0
@@ -391709,3 +391898,4 @@ SceneRoots:
   - {fileID: 585831945}
   - {fileID: 999155754}
   - {fileID: 2062837230}
+  - {fileID: 18362204}

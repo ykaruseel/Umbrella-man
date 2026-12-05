@@ -71,6 +71,52 @@ private IntroTVWorldSequence worldTVIntro;
 
 void Start()
 {
+
+if (QuestDebugConsole.IsCheckpointRestorePending)
+{
+    Debug.Log(
+        "[CameraSequence] Debug checkpoint detected. " +
+        "Skipping normal intro."
+    );
+
+    intro = false;
+    finalTransitionStarted = true;
+
+    // Hide the old intro skip UI.
+    if (skipHint != null)
+    {
+        skipHint.SetActive(false);
+    }
+
+    // Stop intro camera setup.
+    DisableAllCameras();
+
+    // Restore the normal gameplay cameras.
+    if (cam3 != null)
+        cam3.gameObject.SetActive(true);
+
+    if (cam4 != null)
+        cam4.gameObject.SetActive(true);
+
+    // Remove the black intro fade.
+    if (fade != null)
+    {
+        fade.SetFadeAlpha(0f);
+        fade.SetFadeImageActive(false);
+    }
+
+    // Restore ordinary gameplay.
+    if (playerController != null)
+    {
+        playerController.isCinematic = false;
+        playerController.SetCanMove(true);
+    }
+
+    Pause.canPause = true;
+
+    return;
+}
+
      if (returningFromBackyard)
     {
         Debug.Log(
