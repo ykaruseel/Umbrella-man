@@ -83,6 +83,15 @@ private void TryActivateFromTrigger(Collider other)
         _playerController.ZoomIn(focusPower);
         beforeComment?.Invoke();
 
+        if (comments == null)
+{
+    Debug.LogWarning(
+        "[FocusTrigger] No PlayerComments assigned: " +
+        gameObject.name,
+        this
+    );
+}
+
         if (comments != null)
         {
             comments.StartDialogue();

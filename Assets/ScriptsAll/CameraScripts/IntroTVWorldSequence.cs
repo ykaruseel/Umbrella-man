@@ -296,7 +296,7 @@ private IEnumerator WaitOrSkip(float seconds)
         sequenceRunning = true;
 
         if (skipButtonUI != null)
-            skipButtonUI.SetActive(true);
+            skipButtonUI.SetActive(false);
 
         // Remember the original television state.
         originalTVWasActive = originalTV.activeSelf;

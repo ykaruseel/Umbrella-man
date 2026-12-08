@@ -83,7 +83,12 @@ public class DialogueCameraSystem : MonoBehaviour
             }
         }
 
-        int idx = (speakerName == "Lester" || speakerName == "Old Margo") ? 1 : 0;
+        int idx =
+        (speakerName == "Lester" ||
+        speakerName == "Old Margo" ||
+        speakerName == "Old Man")
+            ? 1
+            : 0;
         if (characterCameras != null && idx < characterCameras.Length && characterCameras[idx] != null)
             characterCameras[idx].Priority = 100;
         else if (characterCameras != null && characterCameras.Length > 0 && characterCameras[0] != null)

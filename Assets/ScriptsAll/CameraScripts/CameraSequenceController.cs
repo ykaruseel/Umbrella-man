@@ -153,21 +153,9 @@ if (QuestDebugConsole.IsCheckpointRestorePending)
     finalTransitionStarted = false;
 
     if (skipHint != null)
-    {
-        skipHint.SetActive(true);
-
-        skipHintCanvasGroup =
-            skipHint.GetComponent<CanvasGroup>();
-
-        if (skipHintCanvasGroup != null)
-        {
-            skipHintCanvasGroup.alpha = 1f;
-
-            StartCoroutine(
-                HideSkipHintRoutine()
-            );
-        }
-    }
+{
+    skipHint.SetActive(false);
+}
 
         if (MusicManager.Instance != null)
         {

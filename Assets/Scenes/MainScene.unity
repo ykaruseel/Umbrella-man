@@ -10774,6 +10774,14 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 182599286}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbe203d1ceba5bc4fac3b1cd55fc11b8,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1859072652}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbe203d1ceba5bc4fac3b1cd55fc11b8,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1903758131}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbe203d1ceba5bc4fac3b1cd55fc11b8,
         type: 3}
@@ -54913,6 +54921,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     sentence: Time to set it all ablaze, Daniel!
+  oldManDialogueCameraSystem: {fileID: 0}
 --- !u!114 &337281414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79364,6 +79373,7 @@ MonoBehaviour:
   doorOpenTime: 1
   doorCloseTime: 1
   waitBeforeOpen: 2
+  danielStandPoint: {fileID: 1321958526}
 --- !u!114 &504078566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238524,6 +238534,37 @@ MonoBehaviour:
       BarrelClipping: 0.25
       Anamorphism: 0
   BlendHint: 0
+--- !u!1 &1321958525
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1321958526}
+  m_Layer: 0
+  m_Name: Lester_DanielStandPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1321958526
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321958525}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.145, y: 1.406, z: -34.974}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1323990655
 GameObject:
   m_ObjectHideFlags: 0
@@ -266357,6 +266398,7 @@ MonoBehaviour:
   afterDreamSpawnPoint: {fileID: 411550222}
   flickerLight: {fileID: 614190217}
   postProcessVolume: {fileID: 1143986533}
+  basementDoorToRestore: {fileID: 0}
   DanielsModel: {fileID: 2088585049}
 --- !u!114 &1417256169
 MonoBehaviour:
@@ -287579,6 +287621,60 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0052366713, y: 0.038570855, z: 0.04538127}
   m_Center: {x: 0.0026184497, y: -0.01928529, z: 0.022690669}
+--- !u!1 &1534698116
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1534698118}
+  - component: {fileID: 1534698117}
+  m_Layer: 0
+  m_Name: OldMan_DialogueCameras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1534698117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1534698116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73776dcc5f84cff4dbc5da12d847738e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerCamera: {fileID: 308851622}
+  characterCameras:
+  - {fileID: 1859072653}
+  - {fileID: 1320994616}
+  bRollCameras:
+  - {fileID: 1903758130}
+  bRollChancePercent: 30
+  minLinesBetweenBRoll: 2
+  useHardCuts: 1
+  brain: {fileID: 1408144448}
+--- !u!4 &1534698118
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1534698116}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.695596, y: -11.661138, z: -22.732841}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1534699488
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -340976,6 +341072,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ac9bdecbc12dac4ea649a8c4711ea55, type: 3}
+--- !u!1 &1859072651
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1859072652}
+  - component: {fileID: 1859072653}
+  m_Layer: 0
+  m_Name: OldMan_DanielShot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1859072652
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859072651}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.010246611, y: 0.9487843, z: -0.26542926, w: -0.17102842}
+  m_LocalPosition: {x: 4.807, y: -10.878, z: 14.199}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 337281412}
+  m_LocalEulerAnglesHint: {x: 30.476, y: 201.731, z: 4.749}
+--- !u!114 &1859072653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859072651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Priority:
+    Enabled: 0
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 40
+    OrthographicSize: 10
+    NearClipPlane: 0.1
+    FarClipPlane: 5000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
 --- !u!1001 &1859421679
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -354073,6 +354244,81 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 676209200}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1903758129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1903758131}
+  - component: {fileID: 1903758130}
+  m_Layer: 0
+  m_Name: OldMan_SideShot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1903758130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903758129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Priority:
+    Enabled: 0
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 40
+    OrthographicSize: 10
+    NearClipPlane: 0.1
+    FarClipPlane: 5000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &1903758131
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903758129}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.1864409, y: 0.024834352, z: -0.06069222, w: 0.9802752}
+  m_LocalPosition: {x: 3.563, y: -11.464, z: 8.944}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 337281412}
+  m_LocalEulerAnglesHint: {x: 21.626, y: 1.606, z: -6.779}
 --- !u!4 &1905282872 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e274de676857b794c8f362d76a26f1ff,
@@ -391899,3 +392145,5 @@ SceneRoots:
   - {fileID: 999155754}
   - {fileID: 2062837230}
   - {fileID: 18362204}
+  - {fileID: 1321958526}
+  - {fileID: 1534698118}

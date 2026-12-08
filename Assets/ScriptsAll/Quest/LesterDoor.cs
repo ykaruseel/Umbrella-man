@@ -30,6 +30,12 @@ public class LesterDoor : MonoBehaviour
     private bool doorOpened;
     private GameObject danielModel;
     private bool danielOriginalActive;
+    [Header("Daniel position during Lester dialogue")]
+    [SerializeField] private Transform danielStandPoint;
+
+    private Vector3 danielOriginalPosition;
+    private Quaternion danielOriginalRotation;
+    private bool danielPoseSaved;
     private DialogueManager currentDialogue;
     private DialogueCameraSystem previousCameraSystem;
 
@@ -71,31 +77,112 @@ public class LesterDoor : MonoBehaviour
             cameraSystem.StartDialogue();
         }
 
-        if (QuestEvents.Instance != null)
+        
+if (QuestEvents.Instance != null)
+{
+    danielModel = QuestEvents.Instance.DanielsModel;
+
+    if (danielModel != null &&
+        danielModel != player.gameObject)
+    {
+        danielOriginalActive = danielModel.activeSelf;
+
+        danielOriginalPosition =
+            danielModel.transform.position;
+
+        danielOriginalRotation =
+            danielModel.transform.rotation;
+
+        danielPoseSaved = true;
+
+        if (danielStandPoint != null)
         {
-            danielModel = QuestEvents.Instance.DanielsModel;
-            if (danielModel != null && danielModel != player.gameObject)
-            {
-                danielOriginalActive = danielModel.activeSelf;
-                danielModel.SetActive(true);
-            }
+            danielModel.transform.SetPositionAndRotation(
+                danielStandPoint.position,
+                danielStandPoint.rotation
+            );
         }
-        lester.TriggerDialogue();
+        else
+        {
+            Debug.LogWarning(
+                "[LesterDoor] Daniel Stand Point missing.",
+                this
+            );
+        }
+
+        danielModel.SetActive(true);
+    }
+}
+
+
+Debug.Log(
+    "[LesterDoor] Starting dialogue with: " +
+    lester.gameObject.name,
+    this
+);
+
+lester.TriggerDialogue();
+
+DialogueManager dm = currentDialogue != null
+    ? currentDialogue
+    : FindFirstObjectByType<DialogueManager>();
+
+if (dm == null || !dm.IsDialogueActive())
+{
+    Debug.LogError(
+        "[LesterDoor] Dialogue FAILED to start! " +
+        "Restoring controls.",
+        this
+    );
+
+    if (cameraSystem != null)
+        cameraSystem.EndDialogue();
+
+    yield return StartCoroutine(CloseAfterDialogue());
+
+    player.isCinematic = false;
+    player.SetCanMove(true);
+
+    gameObject.tag = "LesterDoor";
+    sequenceStarted = false;
+
+    yield break;
+}
+
+Debug.Log(
+    "[LesterDoor] Dialogue started successfully.",
+    this
+);
+
+
     }
 
     // Called only after DialogueManager.IsDialogueActive() becomes false.
     public IEnumerator CloseAfterDialogue()
     {
         if (!sequenceStarted || !doorOpened) yield break;
-        if (cameraSystem != null) cameraSystem.EndDialogue();
         if (currentDialogue != null) currentDialogue.currentCameraSystem = previousCameraSystem;
 
         yield return RotateDoor(door.localRotation, closedRotation, doorCloseTime, false);
         door.localRotation = closedRotation;
         doorOpened = false;
 
-        if (danielModel != null && danielModel != player.gameObject)
+        
+        if (danielModel != null &&
+            danielModel != player.gameObject &&
+            danielPoseSaved)
+        {
+            danielModel.SetActive(false);
+
+            danielModel.transform.SetPositionAndRotation(
+                danielOriginalPosition,
+                danielOriginalRotation
+            );
+
             danielModel.SetActive(danielOriginalActive);
+            danielPoseSaved = false;
+        }
+
 
         Debug.Log("[LesterDoor] Door closed; safe to complete Q2 and restore movement.", this);
     }

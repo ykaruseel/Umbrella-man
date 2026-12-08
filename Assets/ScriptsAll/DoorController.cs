@@ -94,7 +94,7 @@ public class DoorController : MonoBehaviour
     private Vector3 originalGlobalPos;
     private Quaternion originalGlobalRot;
     private Coroutine shakeCoroutine;
-
+private Transform originalDoorParent;
     private void Start()
     {
         closedRotation = door.localRotation;
@@ -102,7 +102,7 @@ public class DoorController : MonoBehaviour
 
         handleClosedRotation = handle.localRotation;
         handleOpenRotation = handleClosedRotation * Quaternion.AngleAxis(handleRotationAngle, handleRotationAxis);
-
+        originalDoorParent = door.parent;
         originalLocalPos = door.localPosition;
 
         originalGlobalPos = door.position;
@@ -535,6 +535,11 @@ linePos += currentSpeed * lineDir * Time.deltaTime;
             rb.useGravity = false;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
+        }
+        
+        if (door != null && door.parent != originalDoorParent)
+        {
+            door.SetParent(originalDoorParent, true);
         }
 
         door.position = originalGlobalPos;

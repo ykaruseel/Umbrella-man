@@ -107,6 +107,24 @@ private float originalFlickerIntensity;
     private float normalGrain;
     private float normalGrainResponse;
 
+    [Header("Basement door restoration")]
+[SerializeField] private DoorController basementDoorToRestore;
+
+private void RestoreBasementDoorAfterChase()
+{
+    if (basementDoorToRestore == null)
+    {
+        Debug.LogWarning(
+            "[Q11] Basement door reference missing."
+        );
+        return;
+    }
+
+    basementDoorToRestore.ResetDoor();
+
+    Debug.Log("[Q11] Basement door restored.");
+}
+
 
 private void SaveNormalPostProcessing()
 {
@@ -547,6 +565,7 @@ umbrellaFearCoroutine = StartCoroutine(
 
     // 2. Fade to black
     yield return StartCoroutine(cameraFade.FadeOut());
+    RestoreBasementDoorAfterChase();
 
     
     if (flickerCoroutine != null)
@@ -612,9 +631,13 @@ RestoreNormalPostProcessing();
     }
 
     if (flashlight != null)
-    {
-        flashlight.HideForMorning();
-    }
+{
+    flashlight.SetBlocked(false);
+
+    Debug.Log(
+        "[Q11] Flashlight remains available after waking."
+    );
+}
     ShowBrokenEntranceDoor();
     // 4. NOW play the apartment + bed cinematic
     if (cameraSequenceController != null)
@@ -810,4 +833,22 @@ public IEnumerator FinishDemoAfterLester()
             );
         }
     }
+
+
+public void OpenBasementForOldMan()
+{
+    if (basementBlock == null)
+    {
+        Debug.LogWarning(
+            "[Q_OLD_MAN] Basement Block is not assigned!",
+            this
+        );
+        return;
+    }
+
+    basementBlock.SetActive(false);
+
+    Debug.Log("[Q_OLD_MAN] Basement unlocked.");
+}
+
 }

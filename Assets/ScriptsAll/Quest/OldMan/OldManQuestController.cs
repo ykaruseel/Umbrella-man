@@ -89,6 +89,9 @@ public sealed class OldManQuestController : MonoBehaviour
         L("Old Man", "Time to set it all ablaze, Daniel!")
     };
 
+        [SerializeField]
+    private DialogueCameraSystem oldManDialogueCameraSystem;
+
     private int knockCount;
     private bool knockBusy;
     private bool finalSequenceStarted;
@@ -182,15 +185,42 @@ public sealed class OldManQuestController : MonoBehaviour
             yield return StartCoroutine(ShowCueFor("Daniel: I'm not leaving just like that.", danielCommentTime));
         }
         knockBusy = false;
+        Debug.Log(
+            $"[OldMan] Knock {number}/3 complete. " +
+            "Ready for another interaction.",
+            this
+        );
     }
 
-    public void NotifyEnteredBasement()
+
+public void NotifyEnteredBasement()
+{
+    if (!IsCurrentQuest())
     {
-        if (!IsCurrentQuest() || smellWasShown || finalSequenceStarted) return;
-        smellWasShown = true;
-        PlayDanielOneShot(keroseneLineEvent);
-        StartCoroutine(ShowCueFor("Daniel: What's that smell? Kerosene?", 3.2f));
+        Debug.LogWarning(
+            "[OldMan] Kerosene skipped: quest inactive.",
+            this
+        );
+        return;
     }
+
+    if (smellWasShown || finalSequenceStarted)
+        return;
+
+    smellWasShown = true;
+
+    Debug.Log("[OldMan] Playing kerosene comment.", this);
+
+    PlayDanielOneShot(keroseneLineEvent);
+
+    StartCoroutine(
+        ShowCueFor(
+            "Daniel: What's that smell? Kerosene?",
+            3.2f
+        )
+    );
+}
+
 
     private IEnumerator FinalSequence()
     {
@@ -263,12 +293,41 @@ else
         if (voiceOrigin == null)
             Debug.LogWarning("[OldMan] Assign OldManVoiceOrigin to DialogueManager for spatial FMOD dialogue.", this);
 
-        previousDialogueCameraSystem = dialogueManager.currentCameraSystem;
-        dialogueManager.currentCameraSystem = null; // Our locked-door camera stays fixed.
-        dialogueManager.StartDialogue(conversation);
+        
+previousDialogueCameraSystem =
+    dialogueManager.currentCameraSystem;
+
+if (oldManDialogueCameraSystem != null)
+{
+    // Give control to the dialogue cameras.
+    if (closedDoorCamera != null)
+    {
+        closedDoorCamera.Priority = 0;
+    }
+
+    dialogueManager.currentCameraSystem =
+        oldManDialogueCameraSystem;
+
+    oldManDialogueCameraSystem.StartDialogue();
+}
+else
+{
+    // Preserve the original single-camera fallback.
+    dialogueManager.currentCameraSystem = null;
+}
+
+dialogueManager.StartDialogue(conversation);
+
         while (dialogueManager.IsDialogueActive()) yield return null;
         // This also handles DialogueManager.SkipDialogue() correctly.
         dialogueManager.currentCameraSystem = previousDialogueCameraSystem;
+
+        if (oldManDialogueCameraSystem != null &&
+            closedDoorCamera != null)
+        {
+            closedDoorCamera.Priority =
+                cinematicCameraPriority;
+        }
 
         yield return new WaitForSeconds(0.35f);
         Debug.Log("[OldMan] Dialogue finished. Fire sequence begins.", this);
@@ -298,6 +357,7 @@ else
         Pause.canPause = pausePreviouslyAllowed;
         knockBusy = false;
         finished = true;
+
 
         if (QuestManagerV2.Instance != null &&
             QuestManagerV2.Instance.IsGoalRequired(completionTargetID, GoalType.ReachPoint))

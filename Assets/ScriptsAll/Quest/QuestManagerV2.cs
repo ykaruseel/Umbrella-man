@@ -98,6 +98,9 @@ public class QuestManagerV2 : MonoBehaviour
         currentQuestIndex = 0;
 
         questSequence[currentQuestIndex].Initialize(true);
+        ApplyQuestSceneState(
+            questSequence[currentQuestIndex]
+        );
 
         UpdateQuestMusic(questSequence[currentQuestIndex]);
 
@@ -205,6 +208,7 @@ public class QuestManagerV2 : MonoBehaviour
         questSequence[currentQuestIndex];
 
     nextQuest.isActive = true;
+    ApplyQuestSceneState(nextQuest);
 
     RuntimeManager.PlayOneShot(
         questCompletedSound
@@ -357,6 +361,9 @@ public class QuestManagerV2 : MonoBehaviour
         if (currentQuestIndex < questSequence.Count)
         {
             UpdateQuestMusic(questSequence[currentQuestIndex]);
+            ApplyQuestSceneState(
+                questSequence[currentQuestIndex]
+            );
 
             questSequence[currentQuestIndex].RestoreProgress(completedGoals);
             questUI.ShowNewQuest(questSequence[currentQuestIndex]);
@@ -404,6 +411,9 @@ public class QuestManagerV2 : MonoBehaviour
         }
 
         UpdateQuestMusic(questSequence[currentQuestIndex]);
+        ApplyQuestSceneState(
+    questSequence[currentQuestIndex]
+);
 
         if (questUI != null)
         {
@@ -462,5 +472,27 @@ public bool DebugCompleteCurrentQuest()
     return true;
 }
 #endif
+
+
+
+private void ApplyQuestSceneState(QuestData quest)
+{
+    if (quest == null)
+        return;
+
+    if (quest.questID == "Q_OLD_MAN")
+    {
+        if (QuestEvents.Instance != null)
+        {
+            QuestEvents.Instance.OpenBasementForOldMan();
+        }
+        else
+        {
+            Debug.LogWarning(
+                "[QuestManagerV2] QuestEvents not found."
+            );
+        }
+    }
+}
 
 }

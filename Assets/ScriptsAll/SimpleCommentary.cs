@@ -48,7 +48,7 @@ public class SimpleCommentary : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit, interactionDistance))
         {
-            if (hit.collider.gameObject == gameObject)
+            if (hit.collider.GetComponentInParent<SimpleCommentary>() == this)
             {
                 if (Input.GetKeyDown(KeyCode.E))
                 {

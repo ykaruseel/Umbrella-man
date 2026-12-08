@@ -59,6 +59,27 @@ public class PlayerComments : MonoBehaviour
     }
     public void StartDialogue()
     {
+
+
+if (commentsGO == null || dialogueText == null)
+{
+    Debug.LogError(
+        "[PlayerComments] Missing CommentsGO or DialogueText: " +
+        gameObject.name,
+        this
+    );
+    return;
+}
+
+if (commentsGO == gameObject)
+{
+    Debug.LogError(
+        "[PlayerComments] CommentsGO must be a separate " +
+        "UI object, not this script's GameObject.",
+        this
+    );
+}
+
         if (isDialogueActive)
         {
             Debug.LogWarning(
