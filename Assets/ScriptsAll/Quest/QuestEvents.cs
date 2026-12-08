@@ -20,6 +20,9 @@ public class QuestEvents : MonoBehaviour
     [Header("Soft Boundaries")]
     public GameObject lesterStairsBlock;
     public GameObject basementBlock;
+    [Header("Old Man - Additional Basement Barriers")]
+    [SerializeField]
+    private GameObject[] oldManExtraBasementBlocks;
 
     [Header("Quest 3")]
     public List<GameObject> objectsToEnable;
@@ -107,22 +110,34 @@ private float originalFlickerIntensity;
     private float normalGrain;
     private float normalGrainResponse;
 
-    [Header("Basement door restoration")]
-[SerializeField] private DoorController basementDoorToRestore;
+
 
 private void RestoreBasementDoorAfterChase()
 {
-    if (basementDoorToRestore == null)
+    if (doors == null || doors.Count < 3)
     {
         Debug.LogWarning(
-            "[Q11] Basement door reference missing."
+            "[Q11] Basement doors are not configured!"
         );
         return;
     }
 
-    basementDoorToRestore.ResetDoor();
+    // Element 0 = Daniel's entrance door.
+    // Elements 1 and 2 = basement doors.
+    for (int i = 1; i <= 2; i++)
+    {
+        DoorController basementDoor = doors[i];
 
-    Debug.Log("[Q11] Basement door restored.");
+        if (basementDoor == null)
+            continue;
+
+        basementDoor.ResetDoor();
+
+        Debug.Log(
+            "[Q11] Restored basement door: " +
+            basementDoor.gameObject.name
+        );
+    }
 }
 
 
@@ -835,20 +850,47 @@ public IEnumerator FinishDemoAfterLester()
     }
 
 
+
 public void OpenBasementForOldMan()
 {
-    if (basementBlock == null)
+    Debug.Log(
+        "[Q_OLD_MAN] Unlocking basement passages..."
+    );
+
+    // Original barrier already used by earlier quests.
+    if (basementBlock != null)
+    {
+        basementBlock.SetActive(false);
+    }
+    else
     {
         Debug.LogWarning(
-            "[Q_OLD_MAN] Basement Block is not assigned!",
+            "[Q_OLD_MAN] Basement Block is missing!",
             this
         );
-        return;
     }
 
-    basementBlock.SetActive(false);
+    // Additional physical colliders and restriction triggers.
+    if (oldManExtraBasementBlocks != null)
+    {
+        foreach (GameObject block in oldManExtraBasementBlocks)
+        {
+            if (block == null)
+                continue;
 
-    Debug.Log("[Q_OLD_MAN] Basement unlocked.");
+            block.SetActive(false);
+
+            Debug.Log(
+                "[Q_OLD_MAN] Disabled barrier: " +
+                block.name
+            );
+        }
+    }
+
+    Debug.Log(
+        "[Q_OLD_MAN] Basement unlock completed."
+    );
 }
+
 
 }
