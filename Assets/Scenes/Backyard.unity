@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.022
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 1, g: 1, b: 1, a: 1}
+  m_AmbientSkyColor: {r: 0.14716971, g: 0.14716971, b: 0.14716971, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 0.1
@@ -23134,7 +23134,32 @@ MonoBehaviour:
   danielAnimator: {fileID: 2088585051}
   lesterAnimator: {fileID: 0}
   currentAnimator: {fileID: 0}
+  emilyVoiceEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  emilyTransform: {fileID: 0}
   currentCameraSystem: {fileID: 0}
+  margotVoiceEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  margotTransform: {fileID: 0}
+  margotAnimator: {fileID: 0}
+  oldManVoiceEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  oldManVoiceOrigin: {fileID: 0}
   dialogueCanvasGroup: {fileID: 1075412036}
 --- !u!4 &401119695 stripped
 Transform:
@@ -25269,13 +25294,41 @@ MonoBehaviour:
   dialogueText: {fileID: 1844148174}
   dialogueLines:
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: Then I saw him... the man with the umbrella.
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: I'd never seen him before that day, and I haven't seen him since.
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: He just stood there, staring at me. What was he even doing with an
       umbrella?
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: It was a bright, sunny day... and he was standing on the fire escape.
   typingSpeed: 0.03
   fadeDuration: 0.2
@@ -34194,6 +34247,13 @@ MonoBehaviour:
   dialogueText: {fileID: 1844148174}
   dialogueLines:
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: When I was a kid, Mom used to say that taking the trash out after sunset
       would attract evil spirits. Well... I guess we'll find out if she was right.
   typingSpeed: 0.03
@@ -35450,6 +35510,13 @@ MonoBehaviour:
   dialogueText: {fileID: 1844148174}
   dialogueLines:
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: That day, construction work was being done on the upper floors. I was
       on my way home from work.
   typingSpeed: 0.03
@@ -58416,12 +58483,33 @@ MonoBehaviour:
   dialogueText: {fileID: 1844148174}
   dialogueLines:
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: Damn rat. At least it didn't bite me. Who knows what kind of diseases
       those things carry.
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: I have to admit... lately I've been starting to think I'm losing my
       mind.
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: It all started the day I saw the man with the umbrella. This is how
       it happened.
   typingSpeed: 0.03
@@ -62607,12 +62695,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogueLines:
   - speakerName: Player
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: Hi, how can I help you?
   - speakerName: NPC
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: I'm just looking for cheese.
   - speakerName: Player
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: Why here?
   - speakerName: NPC
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: This is cheese lair
   interactionPrompt: {fileID: 0}
   knockSound:
@@ -62622,6 +62738,8 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  endDemoAfterLester: 1
+  lesterDoorToClose: {fileID: 0}
 --- !u!23 &1043891063
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -101797,6 +101915,13 @@ MonoBehaviour:
   dialogueText: {fileID: 0}
   dialogueLines:
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: "I don\u2019t want to go outside yet"
   typingSpeed: 0.03
   fadeDuration: 1.5
@@ -103831,12 +103956,33 @@ MonoBehaviour:
   dialogueText: {fileID: 1844148174}
   dialogueLines:
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: It turned out the rope holding the cement bag had snapped under the
       weight and constant friction. Just an accident.
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: If I'd been standing a little farther ahead, I probably wouldn't have
       made it.
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: Ever since then, I always speed up when I pass that spot. I just can't
       help it.
   typingSpeed: 0.03
@@ -111805,6 +111951,13 @@ MonoBehaviour:
   dialogueText: {fileID: 1844148174}
   dialogueLines:
   - speakerName: 
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
     sentence: The cement bag landed just inches away from me. I couldn't move...
       I was rooted to the spot.
   typingSpeed: 0.03
