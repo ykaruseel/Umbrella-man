@@ -109,7 +109,10 @@ private Transform originalDoorParent;
         originalGlobalRot = door.rotation;
 
         if (qtePanel != null) qtePanel.SetActive(false);
-        originalScale = movingLine.localScale;
+        if (movingLine != null)
+{
+    originalScale = movingLine.localScale;
+}
         linePos = 0f;
         lineDir = 1;
         inputLocked = false;
@@ -210,6 +213,17 @@ linePos += currentSpeed * lineDir * Time.deltaTime;
     
     private void StartQTE()
     {
+
+        if (movingLine == null || barArea == null || qtePanel == null)
+{
+    Debug.LogError(
+        "[DoorController] Missing QTE references!",
+        this
+    );
+
+    return;
+}
+
         currentHealth += 20f;
         currentHealth = Mathf.Clamp(currentHealth, 0f, 100f);
         linePos = 0f; 
@@ -545,7 +559,10 @@ linePos += currentSpeed * lineDir * Time.deltaTime;
         door.position = originalGlobalPos;
         door.rotation = originalGlobalRot;
 
-        originalScale = movingLine.localScale;
+        if (movingLine != null)
+{
+    originalScale = movingLine.localScale;
+}
         linePos = 0f;
         lineDir = 1;
 

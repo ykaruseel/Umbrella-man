@@ -46,20 +46,40 @@ public class PlayAndQuit : MonoBehaviour
 
     public LoadingScreenController loadingScreen;
 
-    void Start()
+void Start()
+{
+    if (cam == null)
     {
-        if (cam == null) cam = Camera.main;
-        originalFOV = cam.fieldOfView;
-
-        if (blackScreen != null)
-        {
-            blackScreen.alpha = 0;
-            blackScreen.gameObject.SetActive(false);
-        }
+        cam = Camera.main;
     }
 
+    if (cam != null)
+    {
+        originalFOV = cam.fieldOfView;
+    }
+
+    if (blackScreen != null)
+    {
+        blackScreen.alpha = 0;
+        blackScreen.gameObject.SetActive(false);
+    }
+}
     public void OnLoadLevelButton()
     {
+        if (cam == null)
+{
+    cam = Camera.main;
+}
+
+if (cam == null || zoomTarget == null || UI == null)
+{
+    Debug.LogError(
+        "[PlayAndQuit] Missing menu references!",
+        this
+    );
+
+    return;
+}
         if (menuLamp != null)
             menuLamp.StopFlicker();
 

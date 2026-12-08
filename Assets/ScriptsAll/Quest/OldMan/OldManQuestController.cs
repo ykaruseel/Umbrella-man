@@ -466,17 +466,69 @@ dialogueManager.StartDialogue(conversation);
     }
 
     private void SetShortMessage(string message)
+{
+    if (shortMessage == null)
     {
-        if (shortMessage == null) return;
-        shortMessage.text = message;
-        shortMessage.gameObject.SetActive(!string.IsNullOrEmpty(message));
+        Debug.LogWarning(
+            "[OldMan] Short Message UI is missing!",
+            this
+        );
+
+        return;
     }
 
-    private void PlayOneShot(EventReference reference)
+    bool shouldShow = !string.IsNullOrEmpty(message);
+
+    shortMessage.text = message;
+    shortMessage.maxVisibleCharacters = int.MaxValue;
+
+    Color textColor = shortMessage.color;
+    textColor.a = 1f;
+    shortMessage.color = textColor;
+
+    CanvasGroup group =
+        shortMessage.GetComponent<CanvasGroup>();
+
+    if (group != null)
     {
-        if (!reference.IsNull)
-            RuntimeManager.PlayOneShotAttached(reference, gameObject);
+        group.alpha = 1f;
     }
+
+    shortMessage.gameObject.SetActive(shouldShow);
+
+    if (shouldShow)
+    {
+        Debug.Log(
+            "[OldMan] Showing comment: " + message +
+            " | Active in hierarchy: " +
+            shortMessage.gameObject.activeInHierarchy,
+            this
+        );
+    }
+}
+
+    private void PlayOneShot(EventReference reference)
+{
+    if (reference.IsNull)
+    {
+        Debug.LogWarning(
+            "[OldMan] FMOD Event is not assigned!",
+            this
+        );
+
+        return;
+    }
+
+    RuntimeManager.PlayOneShot(
+        reference,
+        transform.position
+    );
+
+    Debug.Log(
+        "[OldMan] FMOD OneShot requested.",
+        this
+    );
+}
 
     private void PlayDanielOneShot(EventReference reference)
     {

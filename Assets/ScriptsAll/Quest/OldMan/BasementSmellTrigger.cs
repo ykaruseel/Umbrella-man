@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
@@ -8,18 +7,38 @@ public sealed class BasementSmellTrigger : MonoBehaviour
     [SerializeField]
     private OldManQuestController oldManQuest;
 
-    private bool wasTriggered = false;
+    private bool wasTriggered;
 
-    private void Reset()
+    private void Awake()
     {
         Collider col = GetComponent<Collider>();
+        col.isTrigger = true;
 
-        if (col != null)
-            col.isTrigger = true;
+        if (oldManQuest == null)
+        {
+            oldManQuest =
+                FindFirstObjectByType<OldManQuestController>();
+        }
+
+        Debug.Log(
+            "[BasementSmell] Trigger initialized.",
+            this
+        );
     }
 
     private void OnTriggerEnter(Collider other)
     {
+        PlayerController player =
+            other.GetComponentInParent<PlayerController>();
+
+        if (player != null)
+        {
+            Debug.Log(
+                "[BasementSmell] Player entered trigger.",
+                this
+            );
+        }
+
         TryActivate(other);
     }
 
@@ -30,28 +49,25 @@ public sealed class BasementSmellTrigger : MonoBehaviour
 
     private void TryActivate(Collider other)
     {
-        // Only once for this trigger.
         if (wasTriggered)
             return;
 
-        // Check that the correct quest is active.
-        if (QuestManagerV2.Instance == null ||
-            !QuestManagerV2.Instance.IsQuestActive("Q_OLD_MAN"))
-        {
-            return;
-        }
-
-        // Only the player can activate this trigger.
         PlayerController player =
             other.GetComponentInParent<PlayerController>();
 
         if (player == null)
             return;
 
+        if (QuestManagerV2.Instance == null)
+            return;
+
+        if (!QuestManagerV2.Instance.IsQuestActive("Q_OLD_MAN"))
+            return;
+
         if (oldManQuest == null)
         {
             Debug.LogWarning(
-                "[BasementSmell] Old Man Quest is missing!",
+                "[BasementSmell] OldManQuestController missing!",
                 this
             );
 
@@ -61,8 +77,7 @@ public sealed class BasementSmellTrigger : MonoBehaviour
         wasTriggered = true;
 
         Debug.Log(
-            "[BasementSmell] Player detected! " +
-            "Triggering kerosene dialogue.",
+            "[BasementSmell] Activating kerosene comment.",
             this
         );
 
