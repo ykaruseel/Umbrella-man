@@ -19,13 +19,29 @@ public class CameraPathFly : MonoBehaviour
     public event Action OnPathFinished;
     bool finished;
 
-    void Start()
+void Start()
+{
+    RestartPath();
+}
+
+public void RestartPath()
+{
+    CalculateLengths();
+
+    distanceTravelled = 0f;
+    finished = false;
+
+    if (points == null ||
+        points.Count < 4 ||
+        totalLength <= 0f)
     {
-        CalculateLengths();
-        SetInitialRotation();
-        distanceTravelled = 0f;
-        finished = false;
+        return;
     }
+
+    transform.position = GetPosition(0f);
+
+    SetInitialRotation();
+}
 
     void OnValidate()
     {

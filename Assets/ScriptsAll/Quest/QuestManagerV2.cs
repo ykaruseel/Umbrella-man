@@ -214,12 +214,19 @@ public class QuestManagerV2 : MonoBehaviour
         questCompletedSound
     );
 
+    if (nextQuest.questID == "Q_CHECK_WHO")
+{
+    questUI.ShowNewQuest(nextQuest);
+}
+else
+{
     StartCoroutine(
         questUI.CompleteAndSwitchRoutine(
             completedQuest,
             nextQuest
         )
     );
+}
 
     switch (nextQuest.questID)
     {

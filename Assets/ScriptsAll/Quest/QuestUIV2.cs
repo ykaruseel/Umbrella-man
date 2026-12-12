@@ -14,6 +14,8 @@ public class QuestUIV2 : MonoBehaviour
 
     public void ShowNewQuest(QuestData quest)
 {
+    hiddenDuringTransition = false;
+
     questText.text = quest.GetTitleWithProgress();
     questText.color = Color.white;
 
@@ -48,6 +50,9 @@ public class QuestUIV2 : MonoBehaviour
 
     public void ToggleQuest()
     {
+        if (hiddenDuringTransition)
+    return;
+    
         if (hiddenForDemo)
             return;
 
@@ -156,6 +161,22 @@ public void HideForDemo()
     isVisible = false;
 
     Debug.Log("[QuestUI] Hidden for demo ending.");
+}
+
+private bool hiddenDuringTransition;
+
+public void HideDuringTransition()
+{
+    hiddenDuringTransition = true;
+
+    StopAllCoroutines();
+
+    questText.text = "";
+    canvasGroup.alpha = 0f;
+
+    transform.localScale = Vector3.one;
+
+    isVisible = false;
 }
 
 }

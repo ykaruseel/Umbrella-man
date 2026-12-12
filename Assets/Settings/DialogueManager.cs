@@ -319,4 +319,42 @@ public void SkipDialogue()
     Debug.Log("[DialogueManager] Dialogue skipped.");
 }
 
+
+private Transform savedLesterTransform;
+private Animator savedLesterAnimator;
+
+private bool lesterTemporarilyReplaced;
+
+public void SetTemporaryLester(
+    Transform newTransform,
+    Animator newAnimator)
+{
+    if (!lesterTemporarilyReplaced)
+    {
+        savedLesterTransform = lesterTransform;
+        savedLesterAnimator = lesterAnimator;
+
+        lesterTemporarilyReplaced = true;
+    }
+
+    lesterTransform = newTransform;
+    lesterAnimator = newAnimator;
+}
+
+public void RestoreOriginalLester()
+{
+    if (!lesterTemporarilyReplaced)
+        return;
+
+    if (lesterAnimator != null)
+    {
+        lesterAnimator.SetBool("Talk", false);
+    }
+
+    lesterTransform = savedLesterTransform;
+    lesterAnimator = savedLesterAnimator;
+
+    lesterTemporarilyReplaced = false;
+}
+
 }

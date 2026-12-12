@@ -5782,6 +5782,16 @@ MonoBehaviour:
     onPrepared:
       m_PersistentCalls:
         m_Calls: []
+  - label: Check who's there
+    questID: Q_CHECK_WHO
+    playerSpawn: {fileID: 1087956357}
+    enableObjects:
+    - {fileID: 1454354915}
+    disableObjects: []
+    placeObjects: []
+    onPrepared:
+      m_PersistentCalls:
+        m_Calls: []
   walkableFloorLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -8683,6 +8693,63 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   outlineInteractable: {fileID: 872308839}
+--- !u!1 &63668374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 63668376}
+  - component: {fileID: 63668375}
+  m_Layer: 0
+  m_Name: DialogueCameras
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &63668375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63668374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73776dcc5f84cff4dbc5da12d847738e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerCamera: {fileID: 308851622}
+  characterCameras:
+  - {fileID: 323350450}
+  - {fileID: 521528007}
+  bRollCameras:
+  - {fileID: 958324412}
+  bRollChancePercent: 30
+  minLinesBetweenBRoll: 2
+  useHardCuts: 1
+  brain: {fileID: 1408144448}
+--- !u!4 &63668376
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63668374}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 323350449}
+  - {fileID: 521528006}
+  - {fileID: 958324413}
+  m_Father: {fileID: 751278911}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &64619403 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a70c9bf8535d38f4a8a035f98f6e9c55,
@@ -52847,6 +52914,81 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1301552361}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &323350448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 323350449}
+  - component: {fileID: 323350450}
+  m_Layer: 0
+  m_Name: CheckWho_Cam_Daniel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &323350449
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 323350448}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.1327604, y: 0.74700433, z: -0.15685344, w: 0.6322628}
+  m_LocalPosition: {x: -11.722, y: 0, z: -1.022}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 63668376}
+  m_LocalEulerAnglesHint: {x: 23.717, y: 99.511, z: 0}
+--- !u!114 &323350450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 323350448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Priority:
+    Enabled: 1
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 40
+    OrthographicSize: 10
+    NearClipPlane: 0.1
+    FarClipPlane: 5000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
 --- !u!1001 &323942199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85905,6 +86047,81 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.00523667, y: 0.038570836, z: 0.04538127}
   m_Center: {x: 0.0026183745, y: -0.0192854, z: 0.022690639}
+--- !u!1 &521528005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 521528006}
+  - component: {fileID: 521528007}
+  m_Layer: 0
+  m_Name: CheckWho_Cam_Lester
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &521528006
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521528005}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.09454756, y: -0.7289207, z: 0.10283231, w: 0.67019475}
+  m_LocalPosition: {x: -9.333, y: 0, z: -1.516}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 63668376}
+  m_LocalEulerAnglesHint: {x: 16.06, y: -94.807, z: 0}
+--- !u!114 &521528007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 521528005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Priority:
+    Enabled: 1
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 40
+    OrthographicSize: 10
+    NearClipPlane: 0.1
+    FarClipPlane: 5000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
 --- !u!1001 &524221251
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -139173,6 +139390,258 @@ Transform:
   m_Children: []
   m_Father: {fileID: 825447214}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &751278909
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 751278911}
+  - component: {fileID: 751278910}
+  m_Layer: 0
+  m_Name: CheckWhosThereSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &751278910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 751278909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0c50bfdc0c309d4f87806ff5ea56fbf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  questID: Q_CHECK_WHO
+  completionTargetID: CHECK_WHO_COMPLETE
+  player: {fileID: 332663620}
+  cameraFade: {fileID: 1417256169}
+  cameraSequence: {fileID: 187578441}
+  dialogueManager: {fileID: 398143663}
+  wakeSpawnPoint: {fileID: 1087956357}
+  blackScreenDuration: 1.5
+  delayBeforeKnock: 10
+  nightSkybox: {fileID: 2100000, guid: 51b74d7bad397457d883c5940f7664d8, type: 2}
+  enableAtNight: []
+  disableAtNight: []
+  entranceDoor: {fileID: 7836256896010017583}
+  doorOutline: {fileID: 7836256896010017582}
+  brokenDoorObjects:
+  - {fileID: 1613807451}
+  - {fileID: 1087392818}
+  lesterAtDanielDoor: {fileID: 2140039767}
+  lesterStandPoint: {fileID: 2094841281}
+  lesterAnimator: {fileID: 2140039766}
+  danielModel: {fileID: 2088585049}
+  danielStandPoint: {fileID: 1290763603}
+  dialogueCameraSystem: {fileID: 63668375}
+  knockEvent:
+    Guid:
+      Data1: 26153199
+      Data2: 1088351809
+      Data3: -10705483
+      Data4: -1040821612
+    Path: event:/knocking
+  wakeMonologue:
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: It turned out the old man had started the fire himself after pouring
+      kerosene all over the basement.
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: Everything burned down, including his apartment... and him. When I
+      asked the firefighters about the man with the umbrella, they told me they hadn't
+      found anyone else in the basement.
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: No remains. No trace of anyone.
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: They can call me crazy all they want, but I know what I saw.
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: So what does all this mean? According to the old man, the man with
+      the umbrella wants me dead?
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: But what does my fear have to do with any of it?
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: God... I wish my mother were here.
+  throughDoorDialogue:
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: Who is it?
+  - speakerName: Lester
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: Hey, it's me, Lester. Can you open the door?
+  mainDialogue:
+  - speakerName: Lester
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: Hey, listen, it looks like it's about to rain outside. Could you...
+      Wait. Who are you?
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: What?
+  - speakerName: Lester
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: You don't live here. Who are you?
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: Lester, what's going on? It's me, Daniel.
+  - speakerName: Lester
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: There's no Daniel living here. This is Mr. D's apartment.
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: That's impossible. This is my apartment. And who the hell is Mr. D?
+      Lester, what kind of joke is this?
+  - speakerName: Lester
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: Mr. D's lived here ever since... I can't even remember. Around the
+      time that incident with that woman happened.
+  - speakerName: Daniel
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: Alright, wait. I'll prove it to you. I'll find something that shows
+      I live here.
+  - speakerName: Lester
+    voiceEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    sentence: Alright. I'll wait here.
+--- !u!4 &751278911
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 751278909}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.0099497, y: 1.9967144, z: -33.21114}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1087956357}
+  - {fileID: 1290763603}
+  - {fileID: 2094841281}
+  - {fileID: 63668376}
+  - {fileID: 2140039768}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &751339859
 GameObject:
   m_ObjectHideFlags: 0
@@ -165826,21 +166295,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4330088903915663296, guid: a055e466a7002514e8db9de28b68e903,
-        type: 3}
-      propertyPath: looping
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4330088903915663296, guid: a055e466a7002514e8db9de28b68e903,
-        type: 3}
-      propertyPath: InitialModule.startSpeed.scalar
-      value: 4.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4409011625575948860, guid: a055e466a7002514e8db9de28b68e903,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5878142233136804078, guid: 7c4bb9b6288baf344987f64fa54a0d52,
         type: 3}
       propertyPath: m_Name
@@ -165899,6 +166353,21 @@ PrefabInstance:
     - target: {fileID: 7036836734124335007, guid: 7c4bb9b6288baf344987f64fa54a0d52,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330088903915663296, guid: a055e466a7002514e8db9de28b68e903,
+        type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4330088903915663296, guid: a055e466a7002514e8db9de28b68e903,
+        type: 3}
+      propertyPath: InitialModule.startSpeed.scalar
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4409011625575948860, guid: a055e466a7002514e8db9de28b68e903,
+        type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -176172,6 +176641,81 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &958324411
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 958324413}
+  - component: {fileID: 958324412}
+  m_Layer: 0
+  m_Name: CheckWho_Cam_Both
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &958324412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958324411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Priority:
+    Enabled: 1
+    m_Value: 0
+  OutputChannel: 1
+  StandbyUpdate: 2
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
+  Target:
+    TrackingTarget: {fileID: 0}
+    LookAtTarget: {fileID: 0}
+    CustomLookAtTarget: 0
+  Lens:
+    FieldOfView: 40
+    OrthographicSize: 10
+    NearClipPlane: 0.1
+    FarClipPlane: 5000
+    Dutch: 0
+    ModeOverride: 0
+    PhysicalProperties:
+      GateFit: 2
+      SensorSize: {x: 21.946, y: 16.002}
+      LensShift: {x: 0, y: 0}
+      FocusDistance: 10
+      Iso: 200
+      ShutterSpeed: 0.005
+      Aperture: 16
+      BladeCount: 5
+      Curvature: {x: 2, y: 11}
+      BarrelClipping: 0.25
+      Anamorphism: 0
+  BlendHint: 0
+--- !u!4 &958324413
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958324411}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.1769188, y: 0.68461645, z: -0.17691885, w: 0.6846165}
+  m_LocalPosition: {x: -13.192, y: 0.797, z: -1.191}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 63668376}
+  m_LocalEulerAnglesHint: {x: 28.979, y: 90, z: 0}
 --- !u!1 &960543550
 GameObject:
   m_ObjectHideFlags: 0
@@ -203364,6 +203908,43 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1085383336}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1087392818 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1a154fcda14f1154492ed0e83b8f128e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1240233979}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1087956356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1087956357}
+  m_Layer: 0
+  m_Name: WakeSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1087956357
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087956356}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0.54, y: -0.814, z: 0.762}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 751278911}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1001 &1090906030
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -237319,6 +237900,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1290217617}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1290763602
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1290763603}
+  m_Layer: 0
+  m_Name: DanielDialogueStandPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1290763603
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1290763602}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: -0, w: -0.7071068}
+  m_LocalPosition: {x: -5.771, y: -2, z: -1.650002}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 751278911}
+  m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
 --- !u!4 &1292149590 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5aba33d269f904b8b8175f048afea7a1,
@@ -267397,6 +268009,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d42dada1800874c45b69a19213ee2ec0, type: 2}
   - {fileID: 11400000, guid: 49045f0dddc475f49b0924b1254b0fe6, type: 2}
   - {fileID: 11400000, guid: 4f3c2eae2a89d3d4a8ddd4240eb58d09, type: 2}
+  - {fileID: 11400000, guid: b5b31cc26bc87ab4aac9eebb924ef654, type: 2}
+  - {fileID: 11400000, guid: 909ccc64ab866e448945ed7a66eb8a72, type: 2}
   currentQuestIndex: 0
   questCompletedSound:
     Guid:
@@ -275077,6 +275691,7 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  checkWhosThere: {fileID: 751278910}
 --- !u!4 &1454354917
 Transform:
   m_ObjectHideFlags: 0
@@ -386182,6 +386797,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 2093550232}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2094841280
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2094841281}
+  m_Layer: 0
+  m_Name: LesterDoorStandPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2094841281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094841280}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -11.106, y: -2, z: -1.650002}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 751278911}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &2094981479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -388761,6 +389407,122 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.40063, y: 4.308645, z: 0.5095246}
   m_Center: {x: -0.0067162514, y: 0.75592804, z: -0.036239266}
+--- !u!1001 &2140039765
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 751278911}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -11.106
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.806
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.6500015
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_Name
+      value: LesterAtDanielDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1336524193422584112, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.036
+      objectReference: {fileID: 0}
+    - target: {fileID: 2065794293531001828, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9ad640a52f6c80d47ba03eba12605c97, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 67e7d6b75b74142419537e21ed5161fb,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 696eb422f4794884986351f63f0f9024, type: 2}
+    - target: {fileID: 2065794293531001828, guid: 05f2ba6e476af274d8d395f669b6be2f,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9ad640a52f6c80d47ba03eba12605c97, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 05f2ba6e476af274d8d395f669b6be2f,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d2fb5e2c00886634abae75699eefd826, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 67e7d6b75b74142419537e21ed5161fb, type: 3}
+--- !u!95 &2140039766 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 67e7d6b75b74142419537e21ed5161fb,
+    type: 3}
+  m_PrefabInstance: {fileID: 2140039765}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2140039767 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 67e7d6b75b74142419537e21ed5161fb,
+    type: 3}
+  m_PrefabInstance: {fileID: 2140039765}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2140039768 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 67e7d6b75b74142419537e21ed5161fb,
+    type: 3}
+  m_PrefabInstance: {fileID: 2140039765}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2141296433
 GameObject:
   m_ObjectHideFlags: 0
@@ -391925,6 +392687,10 @@ GameObject:
   - component: {fileID: 7836256896010017577}
   - component: {fileID: 7836256896010017578}
   - component: {fileID: 7836256896010017579}
+  - component: {fileID: 7836256896010017580}
+  - component: {fileID: 7836256896010017583}
+  - component: {fileID: 7836256896010017581}
+  - component: {fileID: 7836256896010017582}
   m_Layer: 0
   m_Name: F_door_01
   m_TagString: Door
@@ -392941,6 +393707,76 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   outlineInteractable: {fileID: 6771960983497623353}
+--- !u!114 &7836256896010017580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6318721746027276322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2643bc3eabe68d844a04f582650947c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  questController: {fileID: 751278910}
+--- !u!114 &7836256896010017581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6318721746027276322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2643bc3eabe68d844a04f582650947c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  questController: {fileID: 751278910}
+--- !u!114 &7836256896010017582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6318721746027276322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be00a73c5f7a48d41919d18ae7c56911, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMaterial: {fileID: 2100000, guid: e1e00ced09062ab40bfd0a2f8c486bc7, type: 2}
+  isBlocked: 1
+  outlineAllChildren: 0
+  rendererRoot: {fileID: 0}
+  limitOutlineDistance: 1
+  playerCamera: {fileID: 1408144450}
+  outlineDistance: 2
+--- !u!114 &7836256896010017583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6318721746027276322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3f8ec0789a45d74aaefd74b33bcdee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  doorPivot: {fileID: 5674635668944514187}
+  closedLocalEuler: {x: 0, y: 0, z: 0}
+  openRotationOffset: {x: 0, y: -90, z: 0}
+  openDuration: 1.2
+  doorSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  doorColliders:
+  - {fileID: 7836256896010017577}
 --- !u!4 &8006633826044455396
 Transform:
   m_ObjectHideFlags: 0
@@ -393762,3 +394598,4 @@ SceneRoots:
   - {fileID: 162663758}
   - {fileID: 1454354917}
   - {fileID: 1285675227}
+  - {fileID: 751278911}

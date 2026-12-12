@@ -454,6 +454,17 @@ if (oldMan != null && oldMan.TryInteract())
             return;
         }
 
+        CheckWhosThereDoor checkWhoDoor =
+            hit.collider.GetComponentInParent<
+                CheckWhosThereDoor
+            >();
+
+        if (checkWhoDoor != null &&
+            checkWhoDoor.TryInteract())
+        {
+            return;
+        }
+
         FinalBrokenDoorInteractable finalDoor =
             hit.collider.GetComponentInParent<
                 FinalBrokenDoorInteractable

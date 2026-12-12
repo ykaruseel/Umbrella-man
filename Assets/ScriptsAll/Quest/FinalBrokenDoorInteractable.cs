@@ -111,4 +111,26 @@ public class FinalBrokenDoorInteractable : MonoBehaviour
         instance.start();
         instance.release();
     }
+
+
+    public void SetClosedImmediately()
+{
+    StopAllCoroutines();
+
+    if (doorPivot == null)
+        doorPivot = transform;
+
+    doorPivot.localRotation = closedRotation;
+
+    isOpen = false;
+    isAnimating = false;
+}
+
+public IEnumerator OpenForCheckWhoDialogue()
+{
+    if (isOpen)
+        yield break;
+
+    yield return AnimateDoor(true);
+}
 }

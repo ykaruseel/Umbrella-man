@@ -56,6 +56,10 @@ public sealed class EscapeQuestController : MonoBehaviour
     [SerializeField] private EventReference deathSound;
     [SerializeField] private EventReference umbrellaSound;
 
+    [Header("Next story sequence")]
+    [SerializeField]
+    private CheckWhosThereController checkWhosThere;
+
     private CharacterController cc;
 
     private Vignette vignette;
@@ -584,20 +588,33 @@ public sealed class EscapeQuestController : MonoBehaviour
         }
 
         if (QuestManagerV2.Instance != null &&
-            QuestManagerV2.Instance.IsGoalRequired(
-                completionTargetID,
-                GoalType.ReachPoint))
-        {
-            QuestManagerV2.Instance.ProcessAction(
-                completionTargetID,
-                GoalType.ReachPoint,
-                true
-            );
+    QuestManagerV2.Instance.IsGoalRequired(
+        completionTargetID,
+        GoalType.ReachPoint))
+{
+    QuestManagerV2.Instance.ProcessAction(
+        completionTargetID,
+        GoalType.ReachPoint,
+        true
+    );
 
-            Debug.Log(
-                "[Escape] Completed. Waiting for next location.",
-                this
-            );
+    Debug.Log(
+        "[Escape] Completed. Starting wake-up sequence.",
+        this
+    );
+
+    if (checkWhosThere != null)
+    {
+        checkWhosThere.BeginAfterEscape();
+    }
+    else
+    {
+        Debug.LogError(
+            "[Escape] Check Whos There controller is missing!",
+            this
+        );
+    }
+
         }
 
         // Keep the screen black and controls locked.

@@ -452,8 +452,7 @@ private void OnDeferredFirstFlyFinished()
 
 public IEnumerator PlayDeferredFirstFly()
 {
-    if (deferredFirstFlyPlayed)
-        yield break;
+    
 
     if (cam1 == null || cam2 == null ||
         cam3 == null || cam4 == null ||
@@ -507,6 +506,9 @@ public IEnumerator PlayDeferredFirstFly()
     Debug.Log(
         "[CameraSequence] Deferred cinematic completed."
     );
+
+
+    
 }
 
 private IEnumerator PlayDeferredCamera(
@@ -520,7 +522,7 @@ private IEnumerator PlayDeferredCamera(
         finished = true;
     };
 
-    path.OnPathFinished += onFinished;
+    path.OnPathFinished += onFinished; path.RestartPath();
 
     targetCamera.gameObject.SetActive(true);
 
@@ -546,6 +548,14 @@ private IEnumerator PlayDeferredCamera(
     yield return StartCoroutine(fade.FadeOut());
 
     targetCamera.gameObject.SetActive(false);
+}
+
+
+public IEnumerator PlayWakeAfterEscape()
+{
+    deferredFirstFlyPlayed = false;
+
+    yield return PlayDeferredFirstFly();
 }
 
 }
