@@ -480,7 +480,7 @@ private void ApplyQuestSceneState(QuestData quest)
     if (quest == null)
         return;
 
-    if (quest.questID == "Q_OLD_MAN")
+    if (quest.questID == "Q_OLD_MAN" || quest.questID == "Q_ESCAPE")
     {
         if (QuestEvents.Instance != null)
         {

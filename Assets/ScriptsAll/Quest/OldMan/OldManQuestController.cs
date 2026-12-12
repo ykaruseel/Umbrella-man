@@ -564,4 +564,35 @@ dialogueManager.StartDialogue(conversation);
         ResetFireVisuals();
     }
 #endif
+
+
+
+public void PrepareFireForEscape()
+{
+    if (fireRoot != null)
+        fireRoot.SetActive(true);
+
+    if (behindDoorLight != null)
+        behindDoorLight.enabled = true;
+
+    SetFx(behindDoorFire, true);
+    SetFx(doorFire, true);
+
+    if (corridorFire != null)
+    {
+        foreach (GameObject fx in corridorFire)
+        {
+            SetFx(fx, false);
+        }
+    }
+}
+
+public void FinishEscapeFire()
+{
+    ResetFireVisuals();
+
+    if (fireLoopEmitter != null)
+        fireLoopEmitter.Stop();
+}
+
 }

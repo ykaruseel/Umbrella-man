@@ -397,6 +397,11 @@ public class PlayerController : MonoBehaviour
 
     void CheckInteractionInput()
     {
+        if (!canMove || isCinematic)
+{
+    return;
+}
+
         DialogueManager dm = FindFirstObjectByType<DialogueManager>();
         if (dm != null && dm.IsDialogueActive())
             return;
@@ -738,4 +743,10 @@ if (oldMan != null && oldMan.TryInteract())
         yaw = rotationY;
         pitch = rotationX;
     }
+
+
+    public void ResetMovementVelocity()
+{
+    moveDirection = Vector3.zero;
+}
 }
