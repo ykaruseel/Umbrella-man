@@ -14,6 +14,8 @@ public sealed class OldManQuestController : MonoBehaviour
     [SerializeField] private PlayerController player;
     [SerializeField] private DialogueManager dialogueManager;
     [SerializeField] private TMP_Text shortMessage;
+    [SerializeField] private GameObject shortMessageBackground;
+    [SerializeField, Min(1f)] private float typingSpeed = 30f;
     [SerializeField] private Transform voiceOrigin;
     [SerializeField] private OutlineInteractable outline;
 
@@ -32,6 +34,9 @@ public sealed class OldManQuestController : MonoBehaviour
     [SerializeField, Min(0.1f)] private float danielCommentTime = 2.5f;
     [SerializeField, Min(0f)] private float delayAfterThirdKnock = 10f;
 
+    [SerializeField] private CanvasGroup shortMessageBackgroundGroup;
+    [SerializeField, Min(0.01f)] private float backgroundFadeDuration = 0.3f;
+
     [Header("Fire stages - root stays off until dialogue ends")]
     [SerializeField] private GameObject fireRoot;
     [SerializeField] private Light behindDoorLight;
@@ -44,7 +49,10 @@ public sealed class OldManQuestController : MonoBehaviour
     [SerializeField, Min(0f)] private float waitToCorridorFire = 1.0f;
     [SerializeField, Min(0f)] private float corridorSpreadInterval = 0.8f;
     [SerializeField, Min(0f)] private float finalFireHold = 1.3f;
+    private FMOD.Studio.EventInstance danielVoiceInstance;
 
+    [SerializeField, Min(0.01f)]
+    private float voiceFadeDuration = 0.4f;
     [Header("FMOD (assign actual events in the FMOD event browser)")]
     [SerializeField] private EventReference knockEvent;
     [SerializeField] private EventReference keroseneLineEvent;
@@ -118,6 +126,12 @@ public sealed class OldManQuestController : MonoBehaviour
 
         ResetFireVisuals();
         SetShortMessage(string.Empty);
+
+        if (shortMessageBackgroundGroup != null)
+        {
+            shortMessageBackgroundGroup.alpha = 0f;
+            shortMessageBackgroundGroup.gameObject.SetActive(false);
+        }
     }
 
     private bool IsCurrentQuest()
@@ -177,12 +191,12 @@ public sealed class OldManQuestController : MonoBehaviour
         if (number == 1)
         {
             PlayDanielOneShot(firstKnockCommentEvent);
-            yield return StartCoroutine(ShowCueFor("Daniel: Maybe try again?", danielCommentTime));
+            yield return StartCoroutine(ShowCueFor("Maybe try again?", danielCommentTime));
         }
         else
         {
             PlayDanielOneShot(secondKnockCommentEvent);
-            yield return StartCoroutine(ShowCueFor("Daniel: I'm not leaving just like that.", danielCommentTime));
+            yield return StartCoroutine(ShowCueFor("I'm not leaving just like that.", danielCommentTime));
         }
         knockBusy = false;
         Debug.Log(
@@ -215,7 +229,7 @@ public void NotifyEnteredBasement()
 
     StartCoroutine(
         ShowCueFor(
-            "Daniel: What's that smell? Kerosene?",
+            "What's that smell? Kerosene?",
             3.2f
         )
     );
@@ -370,7 +384,26 @@ dialogueManager.StartDialogue(conversation);
             Debug.LogError("[OldMan] Quest target OLD_MAN_COMPLETE was not required. Check Q_OLD_MAN QuestData.", this);
         }
     }
+    private IEnumerator FadeBackground(float targetAlpha)
+    {
+        float startAlpha = shortMessageBackgroundGroup.alpha;
+        float elapsed = 0f;
 
+        while (elapsed < backgroundFadeDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            shortMessageBackgroundGroup.alpha = Mathf.Lerp(
+                startAlpha,
+                targetAlpha,
+                elapsed / backgroundFadeDuration
+            );
+
+            yield return null;
+        }
+
+        shortMessageBackgroundGroup.alpha = targetAlpha;
+    }
     private bool FireReferencesReady()
     {
         if (fireRoot == null || behindDoorFire == null || doorFire == null ||
@@ -454,9 +487,37 @@ dialogueManager.StartDialogue(conversation);
     private IEnumerator ShowCueFor(string text, float seconds)
     {
         int version = ++cueVersion;
+
         SetShortMessage(text);
+        shortMessage.maxVisibleCharacters = 0;
+
+        if (shortMessageBackgroundGroup != null)
+        {
+            shortMessageBackgroundGroup.gameObject.SetActive(true);
+            yield return StartCoroutine(FadeBackground(1f));
+        }
+
+        for (int i = 0; i <= text.Length; i++)
+        {
+            if (version != cueVersion)
+                yield break;
+
+            shortMessage.maxVisibleCharacters = i;
+            yield return new WaitForSeconds(1f / typingSpeed);
+        }
+        yield return StartCoroutine(FadeOutDanielVoice());
         yield return new WaitForSeconds(seconds);
-        if (version == cueVersion) SetShortMessage(string.Empty);
+
+        if (version != cueVersion)
+            yield break;
+
+        if (shortMessageBackgroundGroup != null)
+        {
+            yield return StartCoroutine(FadeBackground(0f));
+            shortMessageBackgroundGroup.gameObject.SetActive(false);
+        }
+
+        SetShortMessage(string.Empty);
     }
 
     private void ClearCue()
@@ -480,7 +541,6 @@ dialogueManager.StartDialogue(conversation);
     bool shouldShow = !string.IsNullOrEmpty(message);
 
     shortMessage.text = message;
-    shortMessage.maxVisibleCharacters = int.MaxValue;
 
     Color textColor = shortMessage.color;
     textColor.a = 1f;
@@ -496,7 +556,7 @@ dialogueManager.StartDialogue(conversation);
 
     shortMessage.gameObject.SetActive(shouldShow);
 
-    if (shouldShow)
+        if (shouldShow)
     {
         Debug.Log(
             "[OldMan] Showing comment: " + message +
@@ -532,8 +592,47 @@ dialogueManager.StartDialogue(conversation);
 
     private void PlayDanielOneShot(EventReference reference)
     {
-        if (!reference.IsNull && player != null)
-            RuntimeManager.PlayOneShotAttached(reference, player.gameObject);
+        StopDanielVoice();
+
+        if (reference.IsNull || player == null)
+            return;
+
+        danielVoiceInstance = RuntimeManager.CreateInstance(reference);
+        danielVoiceInstance.set3DAttributes(
+            RuntimeUtils.To3DAttributes(player.transform.position)
+        );
+        danielVoiceInstance.start();
+    }
+
+    private void StopDanielVoice()
+    {
+        if (!danielVoiceInstance.isValid())
+            return;
+
+        danielVoiceInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        danielVoiceInstance.release();
+        danielVoiceInstance = default;
+    }
+
+    private IEnumerator FadeOutDanielVoice()
+    {
+        if (!danielVoiceInstance.isValid())
+            yield break;
+
+        float elapsed = 0f;
+
+        while (elapsed < voiceFadeDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            danielVoiceInstance.setVolume(
+                1f - Mathf.Clamp01(elapsed / voiceFadeDuration)
+            );
+
+            yield return null;
+        }
+
+        StopDanielVoice();
     }
 
 #if UNITY_EDITOR
@@ -567,7 +666,7 @@ dialogueManager.StartDialogue(conversation);
 
 
 
-public void PrepareFireForEscape()
+    public void PrepareFireForEscape()
 {
     if (fireRoot != null)
         fireRoot.SetActive(true);
