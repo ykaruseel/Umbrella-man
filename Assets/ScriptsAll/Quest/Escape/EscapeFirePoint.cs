@@ -12,6 +12,8 @@ public sealed class EscapeFirePoint : MonoBehaviour
     [SerializeField] private float mediumScale = 0.7f;
     [SerializeField] private float largeScale = 1f;
 
+    [SerializeField] private Transform visualRoot;
+
     [Header("Colliders")]
     [SerializeField] private BoxCollider damageZone;
     [SerializeField] private BoxCollider blockingCollider;
@@ -22,6 +24,7 @@ public sealed class EscapeFirePoint : MonoBehaviour
 
     private bool initialized;
     private int currentStage = -1;
+    private float effectiveIgnitionDelay;
 
     public int CurrentStage => currentStage;
 
@@ -44,25 +47,60 @@ public sealed class EscapeFirePoint : MonoBehaviour
         if (initialized)
             return;
 
-        originalScale = transform.localScale;
+        if (visualRoot == null)
+            visualRoot = transform;
+
+        originalScale = visualRoot.localScale;
 
         particles =
-            GetComponentsInChildren<ParticleSystem>(true);
+            visualRoot.GetComponentsInChildren<
+                ParticleSystem>(true);
 
         foreach (ParticleSystem ps in particles)
         {
             var main = ps.main;
-
             main.scalingMode =
                 ParticleSystemScalingMode.Hierarchy;
         }
 
+        effectiveIgnitionDelay = ignitionDelay;
         initialized = true;
+    }
+
+    public void IgniteForCutscene()
+    {
+        Initialize();
+
+        if (currentStage > 0 &&
+            gameObject.activeInHierarchy)
+            return;
+
+        SetScale(smallScale);
+        SetStage(1);
+    }
+
+    public void BeginGameplay(bool preserveExistingFire)
+    {
+        Initialize();
+
+        if (preserveExistingFire &&
+            currentStage > 0 &&
+            gameObject.activeInHierarchy)
+        {
+            effectiveIgnitionDelay = 0f;
+            return;
+        }
+
+        effectiveIgnitionDelay = ignitionDelay;
+
+        ResetFire();
     }
 
     public void ResetFire()
     {
         Initialize();
+
+        currentStage = -1;
         SetStage(0);
     }
 
@@ -70,31 +108,65 @@ public sealed class EscapeFirePoint : MonoBehaviour
     {
         Initialize();
 
-        float localTime = elapsedTime - ignitionDelay;
+        float localTime =
+            elapsedTime - effectiveIgnitionDelay;
 
         if (localTime < 0f)
         {
             SetStage(0);
+            return;
         }
-        else if (localTime < smallDuration)
+
+        float smallTime =
+            Mathf.Max(0.01f, smallDuration);
+
+        float mediumTime =
+            Mathf.Max(0.01f, mediumDuration);
+
+        if (localTime < smallTime)
         {
             SetStage(1);
+
+            float t = localTime / smallTime;
+
+            SetScale(Mathf.Lerp(
+                smallScale,
+                mediumScale,
+                t
+            ));
         }
-        else if (localTime <
-                 smallDuration + mediumDuration)
+        else if (localTime < smallTime + mediumTime)
         {
             SetStage(2);
+
+            float t =
+                (localTime - smallTime) / mediumTime;
+
+            SetScale(Mathf.Lerp(
+                mediumScale,
+                largeScale,
+                t
+            ));
         }
         else
         {
             SetStage(3);
+            SetScale(largeScale);
         }
+    }
+
+    private void SetScale(float scale)
+    {
+        visualRoot.localScale =
+            originalScale * scale;
     }
 
     private void SetStage(int stage)
     {
         if (currentStage == stage)
             return;
+
+        bool wasBurning = currentStage > 0;
 
         currentStage = stage;
 
@@ -115,20 +187,12 @@ public sealed class EscapeFirePoint : MonoBehaviour
                 );
             }
 
-            transform.localScale = originalScale;
+            visualRoot.localScale = originalScale;
 
             gameObject.SetActive(false);
 
             return;
         }
-
-        float scale = stage == 1
-            ? smallScale
-            : stage == 2
-                ? mediumScale
-                : largeScale;
-
-        transform.localScale = originalScale * scale;
 
         gameObject.SetActive(true);
 
@@ -137,19 +201,23 @@ public sealed class EscapeFirePoint : MonoBehaviour
 
         if (blockingCollider != null)
         {
-            blockingCollider.enabled =
-                blocksPassage;
+            blockingCollider.enabled = blocksPassage;
         }
 
-        foreach (ParticleSystem ps in particles)
+        // Start particles ONLY when the fire ignites.
+        // Do not clear or restart them between stages.
+        if (!wasBurning)
         {
-            ps.Clear(false);
-            ps.Play(false);
+            foreach (ParticleSystem ps in particles)
+            {
+                if (ps.gameObject.activeInHierarchy)
+                    ps.Play(false);
+            }
         }
 
         Debug.Log(
-            $"[EscapeFire] {gameObject.name}: " +
-            $"Stage {stage}, Damage {CurrentDamage}",
+            $"[EscapeFire] {name}: " +
+            $"Stage {stage}, damage {CurrentDamage}",
             this
         );
     }

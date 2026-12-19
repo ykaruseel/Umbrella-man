@@ -11048,6 +11048,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1128577733}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbe203d1ceba5bc4fac3b1cd55fc11b8,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 189890201}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbe203d1ceba5bc4fac3b1cd55fc11b8,
         type: 3}
@@ -22660,6 +22664,72 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 1109838219}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &189890200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 189890201}
+  - component: {fileID: 189890203}
+  - component: {fileID: 189890202}
+  m_Layer: 0
+  m_Name: EscapeDamageFeedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &189890201
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189890200}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 337281412}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &189890202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189890200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e588d7967a9cf634da65cf289602d10d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitVolume: {fileID: 0}
+  duration: 0.5
+  bloodImage: {fileID: 0}
+  bloodSprites: []
+--- !u!114 &189890203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189890200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IsGlobal: 1
+  priority: 100
+  blendDistance: 0
+  weight: 0
+  sharedProfile: {fileID: 11400000, guid: 2310d8b9388315d40b48a7ed48309aba, type: 2}
 --- !u!1 &190555657
 GameObject:
   m_ObjectHideFlags: 0
@@ -33484,7 +33554,7 @@ Transform:
   m_GameObject: {fileID: 256852037}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.28, y: 3.645, z: 4.358}
+  m_LocalPosition: {x: -3.28, y: 5.601, z: 2.079}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -33550,8 +33620,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.7714901, y: 2.6312237, z: 1}
-  m_Center: {x: 0.006310463, y: -0.81561184, z: 0}
+  m_Size: {x: 1.7714901, y: 2.076653, z: 1}
+  m_Center: {x: 0.006310463, y: -1.0928972, z: 0}
 --- !u!1 &257259816
 GameObject:
   m_ObjectHideFlags: 0
@@ -62461,6 +62531,7 @@ MonoBehaviour:
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 368936671}
   damageZone: {fileID: 239094617}
   blockingCollider: {fileID: 667739992}
   blocksPassage: 1
@@ -119983,6 +120054,7 @@ MonoBehaviour:
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 680674277}
   damageZone: {fileID: 1525108867}
   blockingCollider: {fileID: 1542233508}
   blocksPassage: 1
@@ -120016,7 +120088,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
-  OverrideMaxDistance: 10
+  OverrideMaxDistance: 8.2
 --- !u!1 &682601008
 GameObject:
   m_ObjectHideFlags: 0
@@ -193895,6 +193967,7 @@ MonoBehaviour:
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 996756449}
   damageZone: {fileID: 2089461239}
   blockingCollider: {fileID: 0}
   blocksPassage: 0
@@ -193928,7 +194001,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
-  OverrideMaxDistance: 10
+  OverrideMaxDistance: 8.2
 --- !u!1 &997250880
 GameObject:
   m_ObjectHideFlags: 0
@@ -243850,6 +243923,7 @@ MonoBehaviour:
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 1355804454}
   damageZone: {fileID: 1911341721}
   blockingCollider: {fileID: 0}
   blocksPassage: 0
@@ -243883,7 +243957,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
-  OverrideMaxDistance: 10
+  OverrideMaxDistance: 8.2
 --- !u!1 &1355853241
 GameObject:
   m_ObjectHideFlags: 0
@@ -275742,6 +275816,7 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  hitEffect: {fileID: 0}
   checkWhosThere: {fileID: 751278910}
 --- !u!4 &1454354917
 Transform:
@@ -290523,6 +290598,7 @@ MonoBehaviour:
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 1540315266}
   damageZone: {fileID: 118793377}
   blockingCollider: {fileID: 0}
   blocksPassage: 0
@@ -290556,7 +290632,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
-  OverrideMaxDistance: 10
+  OverrideMaxDistance: 8.2
 --- !u!1 &1542233506
 GameObject:
   m_ObjectHideFlags: 0
@@ -299418,6 +299494,7 @@ MonoBehaviour:
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 1667139099}
   damageZone: {fileID: 1338410094}
   blockingCollider: {fileID: 0}
   blocksPassage: 0
@@ -299451,7 +299528,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
-  OverrideMaxDistance: 10
+  OverrideMaxDistance: 8.2
 --- !u!1 &1669049448
 GameObject:
   m_ObjectHideFlags: 0
@@ -324886,6 +324963,7 @@ MonoBehaviour:
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 1741263595}
   damageZone: {fileID: 90086208}
   blockingCollider: {fileID: 1288668680}
   blocksPassage: 1
@@ -324919,7 +324997,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
-  OverrideMaxDistance: 10
+  OverrideMaxDistance: 8.2
 --- !u!1001 &1742382255
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -331996,6 +332074,7 @@ MonoBehaviour:
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 1762911434}
   damageZone: {fileID: 276509823}
   blockingCollider: {fileID: 1895301565}
   blocksPassage: 1
@@ -332029,7 +332108,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
-  OverrideMaxDistance: 10
+  OverrideMaxDistance: 8.2
 --- !u!1001 &1763613653
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -383481,12 +383560,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3aa553c6701b924ba22f5bf4db57855, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ignitionDelay: 20
+  ignitionDelay: 0
   smallDuration: 5
   mediumDuration: 5
   smallScale: 0.4
   mediumScale: 0.7
   largeScale: 1
+  visualRoot: {fileID: 2058311470}
   damageZone: {fileID: 443849739}
   blockingCollider: {fileID: 0}
   blocksPassage: 0
@@ -383520,7 +383600,7 @@ MonoBehaviour:
   Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
-  OverrideMaxDistance: 10
+  OverrideMaxDistance: 8.2
 --- !u!1001 &2059560716
 PrefabInstance:
   m_ObjectHideFlags: 0

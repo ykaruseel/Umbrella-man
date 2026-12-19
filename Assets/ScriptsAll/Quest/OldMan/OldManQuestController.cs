@@ -474,6 +474,18 @@ dialogueManager.StartDialogue(conversation);
     private static void SetFx(GameObject root, bool active)
     {
         if (root == null) return;
+        EscapeFirePoint firePoint =
+            root.GetComponent<EscapeFirePoint>();
+
+        if (firePoint != null)
+        {
+            if (active)
+                firePoint.IgniteForCutscene();
+            else
+                firePoint.ResetFire();
+
+            return;
+        }
         root.SetActive(active);
         if (active)
         {
@@ -682,17 +694,21 @@ dialogueManager.StartDialogue(conversation);
     if (behindDoorLight != null)
         behindDoorLight.enabled = true;
 
-    SetFx(behindDoorFire, true);
-    SetFx(doorFire, true);
-
-    if (corridorFire != null)
+    if (behindDoorFire != null &&
+        !behindDoorFire.activeSelf)
     {
-        foreach (GameObject fx in corridorFire)
-        {
-            SetFx(fx, false);
-        }
+        SetFx(behindDoorFire, true);
     }
+
+    if (doorFire != null &&
+        !doorFire.activeSelf)
+    {
+        SetFx(doorFire, true);
+    }
+
+    // Keep corridor fire burning.
 }
+
 
 public void FinishEscapeFire()
 {

@@ -56,6 +56,9 @@ public sealed class EscapeQuestController : MonoBehaviour
     [SerializeField] private EventReference deathSound;
     [SerializeField] private EventReference umbrellaSound;
 
+        [Header("Damage feedback")]
+    [SerializeField] private HitEffect hitEffect;
+
     [Header("Next story sequence")]
     [SerializeField]
     private CheckWhosThereController checkWhosThere;
@@ -180,7 +183,7 @@ public sealed class EscapeQuestController : MonoBehaviour
         // Prepare the existing BasementFireSequence.
         oldManQuest.PrepareFireForEscape();
 
-        ResetAttempt();
+        ResetAttempt(true);
 
         running = true;
 
@@ -193,7 +196,8 @@ public sealed class EscapeQuestController : MonoBehaviour
         Debug.Log("[Escape] Started. HP: 100.", this);
     }
 
-    private void ResetAttempt()
+    private void ResetAttempt(
+    bool preserveExistingFire = false)
     {
         health = maxHealth;
         elapsed = 0f;
@@ -212,7 +216,7 @@ public sealed class EscapeQuestController : MonoBehaviour
         foreach (EscapeFirePoint point in firePoints)
         {
             if (point != null)
-                point.ResetFire();
+                point.BeginGameplay(preserveExistingFire);
         }
 
         UpdateFire();
@@ -278,6 +282,8 @@ public sealed class EscapeQuestController : MonoBehaviour
         );
 
         health = Mathf.Max(0, health - amount);
+        if (hitEffect != null)
+    hitEffect.TakeDamageEffect();
 
         if (healthText != null)
             healthText.text = $"{health} HP";

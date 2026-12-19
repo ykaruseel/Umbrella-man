@@ -39,10 +39,13 @@ public class HitEffect : MonoBehaviour
 
             if (bloodImage != null) SetImageAlpha(progress);
         }
-        else if (hitVolume != null && hitVolume.weight > 0)
+        else
         {
-            hitVolume.weight = 0;
-            SetImageAlpha(0);
+            if (hitVolume != null)
+                hitVolume.weight = 0f;
+
+            if (bloodImage != null)
+                SetImageAlpha(0f);
         }
 
         //dla testa
