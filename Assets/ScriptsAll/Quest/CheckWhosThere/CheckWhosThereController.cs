@@ -466,6 +466,13 @@ public sealed class CheckWhosThereController : MonoBehaviour
         );
 
         danielModel.SetActive(true);
+        CinematicPoseLock poseLock =
+            danielModel.GetComponent<CinematicPoseLock>();
+
+        if (poseLock == null)
+            poseLock = danielModel.AddComponent<CinematicPoseLock>();
+
+        poseLock.Begin(danielStandPoint);
 
         // PHASE 3:
         // Three cinematic angles.

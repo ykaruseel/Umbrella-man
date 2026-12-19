@@ -11044,6 +11044,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1903758131}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: dbe203d1ceba5bc4fac3b1cd55fc11b8,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1128577733}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbe203d1ceba5bc4fac3b1cd55fc11b8,
         type: 3}
@@ -55219,7 +55223,7 @@ MonoBehaviour:
   voiceOrigin: {fileID: 99170491}
   outline: {fileID: 337281414}
   danielVisual: {fileID: 2088585049}
-  danielStandPoint: {fileID: 0}
+  danielStandPoint: {fileID: 1128577733}
   closedDoorCamera: {fileID: 1320994616}
   fireSpreadCamera: {fileID: 182599285}
   cinematicCameraPriority: 200
@@ -206554,6 +206558,37 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1127621802}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1128577732
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1128577733}
+  m_Layer: 0
+  m_Name: DanielOldManStandPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1128577733
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128577732}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 4.073, y: -13.644, z: 13.154}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 337281412}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1001 &1131033797
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -383910,11 +383945,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 586061150}
     m_Modifications:
-    - target: {fileID: -850752257162305806, guid: ad59007a4792e0d4089a997b3624f0b4,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7339b747fcac54e15b4cd090b8ab011e, type: 2}
     - target: {fileID: -8679921383154817045, guid: d12214558f688be40addd4880cacd092,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -384016,6 +384046,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 7339b747fcac54e15b4cd090b8ab011e, type: 2}
     - target: {fileID: 9054966355401513305, guid: d12214558f688be40addd4880cacd092,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7339b747fcac54e15b4cd090b8ab011e, type: 2}
+    - target: {fileID: -850752257162305806, guid: ad59007a4792e0d4089a997b3624f0b4,
         type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

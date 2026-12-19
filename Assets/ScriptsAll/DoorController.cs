@@ -605,6 +605,32 @@ linePos += currentSpeed * lineDir * Time.deltaTime;
         "[DoorController] Door closed and locked for chase QTE."
     );
 }
+
+public void DisableChaseQTE()
+{
+    isLockedWithQTE = false;
+
+    if (!isQteActive)
+        return;
+
+    StopAllCoroutines();
+
+    isQteActive = false;
+    isQteCooldown = false;
+    inputLocked = false;
+
+    if (qtePanel != null)
+        qtePanel.SetActive(false);
+
+    if (movingLine != null)
+        movingLine.localScale = originalScale;
+
+    if (door != null)
+        door.localPosition = originalLocalPos;
+
+    onQteEnd?.Invoke();
+}
+
 }
 
 

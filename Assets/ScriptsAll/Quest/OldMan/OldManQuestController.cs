@@ -253,7 +253,7 @@ if (cinematicDaniel == null &&
 bool danielWasActive = false;
 Vector3 oldDanielPosition = Vector3.zero;
 Quaternion oldDanielRotation = Quaternion.identity;
-
+CinematicPoseLock poseLock = null;
 if (cinematicDaniel != null)
 {
     danielWasActive = cinematicDaniel.activeSelf;
@@ -273,6 +273,12 @@ if (cinematicDaniel != null)
     }
 
     cinematicDaniel.SetActive(true);
+    poseLock = cinematicDaniel.GetComponent<CinematicPoseLock>();
+
+    if (poseLock == null)
+        poseLock = cinematicDaniel.AddComponent<CinematicPoseLock>();
+
+    poseLock.Begin(danielStandPoint);
 
     Debug.Log(
         "[OldMan] Daniel cinematic model enabled."
@@ -357,6 +363,8 @@ dialogueManager.StartDialogue(conversation);
         if (cinematicDaniel != null)
         {
             cinematicDaniel.SetActive(false);
+            if (poseLock != null)
+                poseLock.End();
 
             cinematicDaniel.transform.SetPositionAndRotation(
                 oldDanielPosition,

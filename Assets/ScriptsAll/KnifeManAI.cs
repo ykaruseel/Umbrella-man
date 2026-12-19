@@ -106,6 +106,7 @@ public class KnifeManAI : MonoBehaviour
         {
             breathingInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             breathingInstance.release();
+            breathingInstance = default;
         }
 
         breathingStarted = false;
@@ -131,6 +132,7 @@ public class KnifeManAI : MonoBehaviour
         {
             heartbeatInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             heartbeatInstance.release();
+            heartbeatInstance = default;
         }
 
         heartbeatStarted = false;
@@ -211,6 +213,8 @@ public class KnifeManAI : MonoBehaviour
 
     public void ResetChasing()
     {
+        StopBreathing();
+        StopHeartbeat();
         isChasing = false;
 
         animator.SetFloat("Speed", 0f);
@@ -234,4 +238,12 @@ public class KnifeManAI : MonoBehaviour
             breathingInstance.release();
         }
     }
+
+    private void OnDisable()
+{
+    isChasing = false;
+
+    StopBreathing();
+    StopHeartbeat();
+}
 }

@@ -538,7 +538,19 @@ public IEnumerator QuestEvent11()
     Pause.canPause = false;
 
     // Chase finished
-    knifeMan.SetActive(false);
+knifeMan.SetActive(false);
+
+if (doors != null)
+{
+    foreach (DoorController door in doors)
+    {
+        if (door != null)
+            door.DisableChaseQTE();
+    }
+}
+
+if (doorController != null)
+    doorController.DisableChaseQTE();
 
     player.SetCanMove(false);
     player.isCinematic = true;
