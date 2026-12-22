@@ -72,6 +72,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{d632b37c-cb85-4675-8995-404165c20093}">
+		<relationship name="modulators">
+			<destination>{b40f2658-ad71-48a0-86d3-5df7c7421ead}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{206350e3-eefb-4309-9830-b9aaa6227a1b}</destination>
 		</relationship>
@@ -102,6 +105,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{b6b34ce6-1d2a-413d-b30b-8196e6f72145}">
+		<property name="volume">
+			<value>-3</value>
+		</property>
 		<property name="name">
 			<value>Audio 1</value>
 		</property>
@@ -115,9 +121,24 @@
 			<destination>{d632b37c-cb85-4675-8995-404165c20093}</destination>
 		</relationship>
 	</object>
+	<object class="ADSRModulator" id="{b40f2658-ad71-48a0-86d3-5df7c7421ead}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="initialValue">
+			<value>-80</value>
+		</property>
+		<property name="attackTime">
+			<value>0</value>
+		</property>
+		<property name="finalValue">
+			<value>-80</value>
+		</property>
+	</object>
 	<object class="MixerBusEffectChain" id="{206350e3-eefb-4309-9830-b9aaa6227a1b}">
 		<relationship name="effects">
 			<destination>{0daf2f4b-5561-4a02-8904-b3d6d20d68e5}</destination>
+			<destination>{a05154ef-24a8-43e7-a1fe-8ba87ec349f2}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{1188fa1b-e408-4117-8d6b-b7e722387cdf}" />
@@ -160,6 +181,17 @@
 	</object>
 	<object class="MixerBusPanner" id="{f8c67697-e7d8-42f1-a630-d996af33c149}" />
 	<object class="MixerBusFader" id="{0daf2f4b-5561-4a02-8904-b3d6d20d68e5}" />
+	<object class="ThreeEQEffect" id="{a05154ef-24a8-43e7-a1fe-8ba87ec349f2}">
+		<property name="midGain">
+			<value>-5</value>
+		</property>
+		<property name="highGain">
+			<value>-15</value>
+		</property>
+		<property name="highCrossover">
+			<value>2400</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{7124939b-36fe-4685-adbd-bd2b20734c5e}" />
 	<object class="SpatialiserEffect" id="{5c93555e-0ec7-44ee-8f52-6a066b3eb906}" />
 </objects>

@@ -20,6 +20,16 @@ public class PlayerController : MonoBehaviour
     public bool isCinematic = false;
     public Flashlight flashlight;
 
+    [Header("Running Camera Shake")]
+    [SerializeField] private float runAmplitude = 2f;
+    [SerializeField] private float runFrequency = 2f;
+    [SerializeField] private float cameraShakeSmoothness = 3f;
+
+    private CinemachineBasicMultiChannelPerlin cameraNoise;
+    private float defaultAmplitude;
+    private float defaultFrequency;
+    private bool shouldUseRunCameraNoise;
+
     [Header("Interaction Settings")]
     public Camera playerCam;
     public float interactionDistance = 3f;
@@ -79,7 +89,16 @@ public class PlayerController : MonoBehaviour
         characterController = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        if (virtualCam != null)
+        {
+            cameraNoise = virtualCam.GetComponent<CinemachineBasicMultiChannelPerlin>();
 
+            if (cameraNoise != null)
+            {
+                defaultAmplitude = cameraNoise.AmplitudeGain;
+                defaultFrequency = cameraNoise.FrequencyGain;
+            }
+        }
         objectInteraction = GetComponent<ObjectInteraction>();
         if (objectInteraction == null)
             Debug.LogError("На игроке отсутствует скрипт ObjectInteraction!");
@@ -97,7 +116,7 @@ public class PlayerController : MonoBehaviour
     [System.Obsolete]
     void Update()
     {
-
+        HandleRunCameraNoise();
         if (JanitorNoteUI.CurrentOpenNote != null)
         {
             StopFootsteps();
@@ -163,6 +182,7 @@ public class PlayerController : MonoBehaviour
     }
     private void StopFootsteps()
     {
+        shouldUseRunCameraNoise = false;
         isWalking = false;
 
         if (footstepCoroutine != null)
@@ -193,7 +213,11 @@ public class PlayerController : MonoBehaviour
         }
 
         bool isRunning = Input.GetKey(KeyCode.LeftShift) ||
-                         (gamepad != null && gamepad.leftStickButton.isPressed);
+                  (gamepad != null && gamepad.leftStickButton.isPressed);
+
+        bool isMoving = new Vector2(horizontal, vertical).sqrMagnitude > 0.01f;
+
+        shouldUseRunCameraNoise = isRunning && isMoving && canMove;
 
         float speed = isRunning ? runSpeed : walkSpeed;
 
@@ -214,7 +238,28 @@ public class PlayerController : MonoBehaviour
 
         characterController.Move(moveDirection * Time.deltaTime);
     }
+    private void HandleRunCameraNoise()
+    {
+        if (cameraNoise == null)
+            return;
 
+        float targetAmplitude = shouldUseRunCameraNoise ? runAmplitude : defaultAmplitude;
+        float targetFrequency = shouldUseRunCameraNoise ? runFrequency : defaultFrequency;
+
+        float smooth = 1f - Mathf.Exp(-cameraShakeSmoothness * Time.deltaTime);
+
+        cameraNoise.AmplitudeGain = Mathf.Lerp(
+            cameraNoise.AmplitudeGain,
+            targetAmplitude,
+            smooth
+        );
+
+        cameraNoise.FrequencyGain = Mathf.Lerp(
+            cameraNoise.FrequencyGain,
+            targetFrequency,
+            smooth
+        );
+    }
     private void HandleCameraRotation()
     {
         if (!canMove || isCinematic) return;

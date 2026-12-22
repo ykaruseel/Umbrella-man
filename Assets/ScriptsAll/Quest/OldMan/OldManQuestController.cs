@@ -61,6 +61,7 @@ public sealed class OldManQuestController : MonoBehaviour
     [SerializeField] private EventReference crashEvent;
     [Tooltip("Optional scene FMOD StudioEventEmitter. Put it on an active object; it can continue into Escape.")]
     [SerializeField] private StudioEventEmitter fireLoopEmitter;
+    [SerializeField] private Transform doorSoundOrigin;
 
     [Header("Story: each short line is advanced with E")]
     [SerializeField] private DialogueLine[] conversation =
@@ -588,27 +589,19 @@ dialogueManager.StartDialogue(conversation);
 }
 
     private void PlayOneShot(EventReference reference)
-{
-    if (reference.IsNull)
     {
-        Debug.LogWarning(
-            "[OldMan] FMOD Event is not assigned!",
-            this
-        );
+        if (reference.IsNull)
+        {
+            Debug.LogWarning("[OldMan] FMOD Event is not assigned!", this);
+            return;
+        }
 
-        return;
+        Vector3 soundPosition = doorSoundOrigin != null
+            ? doorSoundOrigin.position
+            : transform.position;
+
+        RuntimeManager.PlayOneShot(reference, soundPosition);
     }
-
-    RuntimeManager.PlayOneShot(
-        reference,
-        transform.position
-    );
-
-    Debug.Log(
-        "[OldMan] FMOD OneShot requested.",
-        this
-    );
-}
 
     private void PlayDanielOneShot(EventReference reference)
     {
