@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using FMODUnity;
 
 public class TrashDumpsterInteractable : MonoBehaviour
 {
@@ -21,6 +22,10 @@ public class TrashDumpsterInteractable : MonoBehaviour
     [Header("Trash")]
     [SerializeField]
     private TrashCarryVisual trashCarryVisual;
+
+    [Header("Audio")]
+    [SerializeField] private EventReference bagImpactEvent;
+    [SerializeField] private EventReference bagThrowEvent;
 
     [SerializeField]
     private GameObject disposalBagVisual;
@@ -195,6 +200,14 @@ public class TrashDumpsterInteractable : MonoBehaviour
             bag.SetPositionAndRotation(start, startRotation);
             disposalBagVisual.SetActive(true);
 
+            if (!bagThrowEvent.IsNull)
+            {
+                RuntimeManager.PlayOneShot(
+                    bagThrowEvent,
+                    bag.position
+                );
+            }
+
             float totalDuration = Mathf.Max(0.1f, bagDropDuration);
 
             float throwDuration =
@@ -269,6 +282,14 @@ public class TrashDumpsterInteractable : MonoBehaviour
 
             bag.position = end;
             bag.rotation = endRotation;
+
+            if (!bagImpactEvent.IsNull)
+            {
+                RuntimeManager.PlayOneShot(
+                    bagImpactEvent,
+                    bag.position
+                );
+            }
 
             yield return new WaitForSeconds(0.25f);
 

@@ -44,7 +44,6 @@ public class IntroTVWorldSequence : MonoBehaviour
     [Header("Daniel")]
     [SerializeField] private GameObject danielVisual;
 
-    [SerializeField] private QuestMusicController questMusicController;
 
     [Header("TV Audio")]
     [SerializeField] private EventReference tvAmbienceEvent;
@@ -139,8 +138,6 @@ private IEnumerator WaitOrSkip(float seconds)
 
     private void Awake()
     {
-        if (questMusicController == null)
-            questMusicController = FindFirstObjectByType<QuestMusicController>();
         if (introTV != null)
             introTV.SetActive(false);
 
@@ -258,14 +255,13 @@ private IEnumerator WaitOrSkip(float seconds)
     }
     public IEnumerator PlaySequence()
     {
-        if (questMusicController != null)
+        if (MusicManager.Instance != null)
         {
-            Debug.Log("[IntroTV] QuestMusicController found");
-            questMusicController.StartIntroMusic();
+            MusicManager.Instance.StartTrackAtState("Tommy", 0f);
         }
         else
         {
-            Debug.LogError("[IntroTV] QuestMusicController NOT FOUND");
+            Debug.LogError("[IntroTV] MusicManager not found.");
         }
         if (hasPlayed)
             yield break;

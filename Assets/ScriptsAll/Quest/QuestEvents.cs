@@ -296,8 +296,7 @@ private void RestoreNormalPostProcessing()
         
         if (shadowJumpscare != null) shadowJumpscare.SetActive(true);
 
-        MusicManagerv2.Instance.StartMusic();
-        MusicManagerv2.Instance.SetMusicState(0);
+        MusicManager.Instance.StartTrackAtState("UMTheme", 0f);
         DanielsModel.SetActive(false);
         foreach (GameObject obj in objectsToEnable)
         {

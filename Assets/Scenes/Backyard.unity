@@ -18930,6 +18930,9 @@ MonoBehaviour:
   cameraRotationSmooth: 12
   isCinematic: 0
   flashlight: {fileID: 332663632}
+  runAmplitude: 2
+  runFrequency: 2
+  cameraShakeSmoothness: 3
   playerCam: {fileID: 308851623}
   interactionDistance: 2
   interactionLayerMask:
@@ -86045,6 +86048,20 @@ MonoBehaviour:
   questEndTargetID: take_out_trash_2_end
   playerController: {fileID: 332663620}
   trashCarryVisual: {fileID: 332663633}
+  bagImpactEvent:
+    Guid:
+      Data1: -1034709764
+      Data2: 1242302515
+      Data3: 287850929
+      Data4: 986464190
+    Path: event:/trash drop
+  bagThrowEvent:
+    Guid:
+      Data1: 1026248998
+      Data2: 1308474312
+      Data3: 1528219307
+      Data4: 1208314191
+    Path: event:/throw_item
   disposalBagVisual: {fileID: 1990163904}
   bagStartPoint: {fileID: 350408341}
   bagEndPoint: {fileID: 735695645}

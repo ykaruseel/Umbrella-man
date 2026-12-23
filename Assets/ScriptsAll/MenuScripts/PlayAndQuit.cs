@@ -165,7 +165,7 @@ if (cam == null || zoomTarget == null || UI == null)
         {
             ambientController.StopAmbient();
         }
-        MusicManagerv2.Instance?.StopMusic();
+        MusicManager.Instance?.StopTrack("UMTheme", false);
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneToLoad, LoadSceneMode.Additive);
         op.allowSceneActivation = false;
 

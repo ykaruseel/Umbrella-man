@@ -11,7 +11,6 @@ public class QuestManagerV2 : MonoBehaviour
 
     public PlayerController playerController;
     public QuestUIV2 questUI;
-    [SerializeField] private QuestMusicController questMusicController;
     [SerializeField] private List<QuestData> questSequence;
     [SerializeField] private int currentQuestIndex = 0;
 
@@ -32,12 +31,23 @@ public class QuestManagerV2 : MonoBehaviour
     }
     private void UpdateQuestMusic(QuestData quest)
     {
-        if (quest == null || questMusicController == null)
+        if (quest == null)
             return;
+
+        if (MusicManager.Instance == null)
+        {
+            Debug.LogError("[QuestManagerV2] MusicManager not found.");
+            return;
+        }
 
         if (quest.questID == "Q_COLLECT_TRASH")
         {
-            questMusicController.StartQuestMusic();
+            MusicManager.Instance.StartTrackAtState("Tommy", 1f);
+        }
+
+        if (quest.questID == "Q3")
+        {
+            MusicManager.Instance.StartTrackAtState("UMTheme", 0f);
         }
     }
 
@@ -157,8 +167,8 @@ public class QuestManagerV2 : MonoBehaviour
         {
             if (current.questID == "Q5")
             {
-                MusicManagerv2.Instance.SetMusicState(1);
-            }
+                    MusicManager.Instance.SetTrackState("UMTheme", 1f);
+                }
 
             if (!deferQuestAdvance)
             {
@@ -278,31 +288,30 @@ else
             break;
 
         case "Q7":
-            MusicManagerv2.Instance.StopMusic();
-            QuestEvents.Instance.QuestEvent7();
+                MusicManager.Instance.StopTrack("UMTheme", false);
+                QuestEvents.Instance.QuestEvent7();
             break;
 
         case "Q9":
-            MusicManagerv2.Instance.StartMusic();
-            MusicManagerv2.Instance.SetMusicState(4);
+                MusicManager.Instance.StartTrackAtState("UMTheme", 4f);
 
-            StartCoroutine(
+                StartCoroutine(
                 QuestEvents.Instance.QuestEvent9()
             );
             break;
 
         case "Q10":
-            MusicManagerv2.Instance.SetMusicState(3);
+                MusicManager.Instance.SetTrackState("UMTheme", 3f);
 
-            StartCoroutine(
+                StartCoroutine(
                 QuestEvents.Instance.QuestEvent10()
             );
             break;
 
         case "Q11":
-            MusicManagerv2.Instance.StopMusic();
+                MusicManager.Instance.StopTrack("UMTheme", false);
 
-            StartCoroutine(
+                StartCoroutine(
                 QuestEvents.Instance.QuestEvent11()
             );
             break;

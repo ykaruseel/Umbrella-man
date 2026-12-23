@@ -334,10 +334,10 @@ MonoBehaviour:
   Path: Assets/FMODbanks/Umbrella man/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639335553783827092
+  lastModified: 639336340884706505
   FileSizes:
   - Name: Desktop
-    Value: 4476
+    Value: 4524
   Exists: 1
 --- !u!114 &-5950094578593519761
 MonoBehaviour:
@@ -679,11 +679,38 @@ MonoBehaviour:
   Path: Assets/FMODbanks/Umbrella man/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639335553783774727
+  lastModified: 639336340884640781
   FileSizes:
   - Name: Desktop
-    Value: 40082848
+    Value: 40206144
   Exists: 1
+--- !u!114 &-2596930916440763316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/trash drop
+  m_EditorClassIdentifier: 
+  Path: event:/trash drop
+  Guid:
+    Data1: -1034709764
+    Data2: 1242302515
+    Data3: 287850929
+    Data4: 986464190
+  Banks:
+  - {fileID: -2609684373490591824}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 8.6
+  Length: 2000
 --- !u!114 &-2475902682265031611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1035,12 +1062,13 @@ MonoBehaviour:
   - {fileID: 5810630323335481846}
   - {fileID: 4689290795817772333}
   - {fileID: 3429716324303560979}
+  - {fileID: -2596930916440763316}
   EditorParameters: []
   MasterBanks:
   - {fileID: -2609684373490591824}
   StringsBanks:
   - {fileID: -6018097725551979117}
-  cacheTime: 639335553783827092
+  cacheTime: 639336340884706505
   cacheVersion: 131632
 --- !u!114 &665382657361128743
 MonoBehaviour:
