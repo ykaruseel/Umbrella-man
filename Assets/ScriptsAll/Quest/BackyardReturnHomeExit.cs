@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using FMODUnity;
 public class BackyardReturnHomeExit : MonoBehaviour
 {
     [Header("Quest")]
@@ -18,6 +18,9 @@ public class BackyardReturnHomeExit : MonoBehaviour
     [SerializeField]
     private string targetSceneName =
         "MainScene";
+
+    [Header("Door Sound")]
+    [SerializeField] private EventReference doorOpenSound;
 
     [SerializeField]
     private string targetSpawnPointID =
@@ -142,6 +145,13 @@ public class BackyardReturnHomeExit : MonoBehaviour
         // ---------------------------------
         // FADE OUT
         // ---------------------------------
+        if (!doorOpenSound.IsNull)
+        {
+            RuntimeManager.PlayOneShotAttached(
+                doorOpenSound,
+                gameObject
+            );
+        }
 
         if (cameraFade != null)
         {

@@ -7492,6 +7492,13 @@ MonoBehaviour:
   requiredQuestID: Q_RETURN_HOME
   questTargetID: enter_building_after_trash
   targetSceneName: MainScene
+  doorOpenSound:
+    Guid:
+      Data1: 1221556578
+      Data2: 1166254222
+      Data3: 598601640
+      Data4: 958343300
+    Path: event:/doors/main_door
   targetSpawnPointID: MainSceneEntranceFromBackyard
   mainSceneQuestID: Q3
   playerController: {fileID: 332663620}
@@ -19118,6 +19125,29 @@ MonoBehaviour:
     Path: 
   sectionParameterName: MusicSwitch
   defaultVolume: 1
+  musicTracks:
+  - trackID: Tommy
+    musicEvent:
+      Guid:
+        Data1: 1312522510
+        Data2: 1306845239
+        Data3: -1014342777
+        Data4: -1899940068
+      Path: event:/Music/tommy
+    parameterName: MusicSwitch
+    introState: 0
+    questState: 1
+  - trackID: UMTheme
+    musicEvent:
+      Guid:
+        Data1: -1760517789
+        Data2: 1291410756
+        Data3: -1905415776
+        Data4: -1363321436
+      Path: event:/Music/UM_music_theme
+    parameterName: MusicSwitch
+    introState: 0
+    questState: 1
 --- !u!114 &332663628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34442,7 +34472,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerController: {fileID: 332663620}
   questUI: {fileID: 656595285}
-  questMusicController: {fileID: 0}
   questSequence:
   - {fileID: 11400000, guid: 85c16df06acb6c74c82152019c10258b, type: 2}
   - {fileID: 11400000, guid: 9a47bc159031a0e489686cc004b03bb5, type: 2}
@@ -92417,10 +92446,10 @@ MonoBehaviour:
       Data2: 1203872316
       Data3: -1679586383
       Data4: 1095024921
-    Path: event:/mouse
+    Path: event:/Mouse
   ratParameterName: Trash
-  ratSqueakValue: 0
-  ratRunningValue: 2
+  ratSqueakValue: 1
+  ratRunningValue: 0
   onSequenceFinished:
     m_PersistentCalls:
       m_Calls:
@@ -101993,6 +102022,13 @@ MonoBehaviour:
   requiredQuestID: Q_RETURN_HOME
   questTargetID: enter_building_after_trash
   targetSceneName: MainScene
+  doorOpenSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   targetSpawnPointID: MainSceneEntranceFromBackyard
   mainSceneQuestID: Q3
   playerController: {fileID: 332663620}

@@ -22408,7 +22408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e588d7967a9cf634da65cf289602d10d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hitVolume: {fileID: 0}
+  hitVolume: {fileID: 1149889246}
   duration: 0.5
   bloodImage: {fileID: 0}
   bloodSprites: []
@@ -193469,6 +193469,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   requiredQuestId: Q_TAKE_OUT_TRASH_1
   targetSceneName: Backyard
+  doorOpenSound:
+    Guid:
+      Data1: 1221556578
+      Data2: 1166254222
+      Data3: 598601640
+      Data4: 958343300
+    Path: event:/doors/main_door
   cameraFade: {fileID: 1417256169}
   playerController: {fileID: 332663620}
   outline: {fileID: 0}
@@ -202726,16 +202733,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -3362213684082034184, guid: e4d8b5d81007fea41bb4f0d795b869f9,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 00906f5e00396a24a97599f609b400f3, type: 2}
-    - target: {fileID: -1515209888157973221, guid: e4d8b5d81007fea41bb4f0d795b869f9,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 00906f5e00396a24a97599f609b400f3, type: 2}
     - target: {fileID: -8679921383154817045, guid: ea3f882f29fe03143ba7c4ce14324ea7,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -202811,6 +202808,16 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: d5750b100abf1df4091d27360a70ea08, type: 2}
+    - target: {fileID: -3362213684082034184, guid: e4d8b5d81007fea41bb4f0d795b869f9,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 00906f5e00396a24a97599f609b400f3, type: 2}
+    - target: {fileID: -1515209888157973221, guid: e4d8b5d81007fea41bb4f0d795b869f9,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 00906f5e00396a24a97599f609b400f3, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -254732,6 +254739,7 @@ MonoBehaviour:
   playerController: {fileID: 332663620}
   entranceSpawnPoint: {fileID: 545843472}
   cameraFade: {fileID: 1417256169}
+  ambientController: {fileID: 1892586743}
   expectedSpawnPointID: MainSceneEntranceFromBackyard
   collectionController: {fileID: 332663633}
   trashCarryVisual: {fileID: 0}
@@ -273299,7 +273307,7 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  hitEffect: {fileID: 0}
+  hitEffect: {fileID: 189890202}
   checkWhosThere: {fileID: 751278910}
 --- !u!4 &1454354917
 Transform:
@@ -275328,6 +275336,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1506464511}
     m_Modifications:
+    - target: {fileID: -7511558181221131132, guid: 37062ac09f8e84b45b1b23a90a454251,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7d799ddef46fadd42bb98aefcb6ed6a9, type: 2}
     - target: {fileID: -8679921383154817045, guid: 90d32e8114f919342a952e5fbfdceaf9,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -275408,11 +275421,6 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 37062ac09f8e84b45b1b23a90a454251,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7d799ddef46fadd42bb98aefcb6ed6a9, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -303758,6 +303766,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1381187174}
     m_Modifications:
+    - target: {fileID: -7511558181221131132, guid: d5f245b9148cec04fb35fbe596602c81,
+        type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d5f245b9148cec04fb35fbe596602c81,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0c9ccb2a975d5c44fb8ce2017b01f4cc, type: 2}
+    - target: {fileID: -7511558181221131132, guid: d5f245b9148cec04fb35fbe596602c81,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -7067887647009988459, guid: d5f245b9148cec04fb35fbe596602c81,
+        type: 3}
     - target: {fileID: -8679921383154817045, guid: 7e4f8b13f42e2bc41be65b7d5433d769,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -303823,22 +303847,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: d5f245b9148cec04fb35fbe596602c81,
-        type: 3}
-      propertyPath: m_Materials.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: d5f245b9148cec04fb35fbe596602c81,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 0c9ccb2a975d5c44fb8ce2017b01f4cc, type: 2}
-    - target: {fileID: -7511558181221131132, guid: d5f245b9148cec04fb35fbe596602c81,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
-      value: 
-      objectReference: {fileID: -7067887647009988459, guid: d5f245b9148cec04fb35fbe596602c81,
-        type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -340117,8 +340125,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1859072651}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.121004954, z: -0, w: 0.99265194}
-  m_LocalPosition: {x: 3.701, y: -11.988, z: 9.826}
+  m_LocalRotation: {x: -0, y: -0.8614261, z: -0, w: 0.50788295}
+  m_LocalPosition: {x: -4.7527456, y: -2.9749203, z: 0.4260254}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

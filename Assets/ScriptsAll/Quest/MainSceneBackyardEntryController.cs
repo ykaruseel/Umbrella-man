@@ -15,6 +15,10 @@ public class MainSceneBackyardEntryController : MonoBehaviour
     [SerializeField]
     private CameraFade cameraFade;
 
+    [Header("Ambient")]
+    [SerializeField]
+    private AmbientController ambientController;
+
 
     [Header("Settings")]
     [SerializeField]
@@ -135,6 +139,18 @@ public class MainSceneBackyardEntryController : MonoBehaviour
         // Wait one frame so scene objects
         // finish their Start() initialization.
         yield return null;
+
+        if (ambientController == null)
+            ambientController = FindFirstObjectByType<AmbientController>();
+
+        if (ambientController != null)
+        {
+            ambientController.SetStairwell();
+        }
+        else
+        {
+            Debug.LogError("[MainSceneBackyardEntry] AmbientController not found.");
+        }
 
         if (questID == "Q3" &&
             QuestEvents.Instance != null)

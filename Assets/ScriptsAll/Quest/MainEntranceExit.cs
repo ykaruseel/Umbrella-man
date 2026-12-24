@@ -1,12 +1,14 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using FMODUnity;
 
 public class MainEntranceExit : MonoBehaviour
 {
     [SerializeField] private string requiredQuestId = "Q_TAKE_OUT_TRASH_1";
     [SerializeField] private string targetSceneName = "Backyard";
-
+    [Header("Door Sound")]
+    [SerializeField] private EventReference doorOpenSound;
     [SerializeField] private CameraFade cameraFade;
     [SerializeField] private PlayerController playerController;
 
@@ -113,6 +115,14 @@ public class MainEntranceExit : MonoBehaviour
             playerController.isCinematic = true;
         }
 
+
+        if (!doorOpenSound.IsNull)
+        {
+            RuntimeManager.PlayOneShotAttached(
+                doorOpenSound,
+                gameObject
+            );
+        }
 
         if (cameraFade != null)
         {

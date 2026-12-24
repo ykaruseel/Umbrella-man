@@ -432,7 +432,7 @@ private WardrobeSequenceController wardrobeSequence;
             DropCement()
         );
         if (MusicManager.Instance != null)
-            MusicManager.Instance.SetTrackState("Tommy", 2f);
+            MusicManager.Instance.StartTrackAtState("Tommy", 2f);
 
 
         if (!cementImpactSound.IsNull &&
