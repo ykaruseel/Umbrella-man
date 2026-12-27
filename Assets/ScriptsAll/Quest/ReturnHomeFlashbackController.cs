@@ -83,7 +83,11 @@ private FlashbackTitleSequence flashbackTitle;
 [SerializeField]
 private WardrobeSequenceController wardrobeSequence;
 
-
+    [Header("Post Processing")]
+    [SerializeField] private PostProcessingController postProcessingController;
+    [SerializeField] private PostProcessingPreset cementImpactPreset;
+    [SerializeField] private PostProcessingPreset umbrellaFearPreset;
+    [SerializeField] private float umbrellaTransitionDuration = 1.2f;
     [Header("Fear")]
     [SerializeField]
     private Volume flashbackFearVolume;
@@ -323,6 +327,10 @@ private WardrobeSequenceController wardrobeSequence;
             yield return StartCoroutine(
                 cameraFade.FadeIn()
             );
+            if (postProcessingController != null && cementImpactPreset != null)
+            {
+                postProcessingController.ApplyPreset(cementImpactPreset);
+            }
         }
 
 
@@ -502,7 +510,17 @@ private WardrobeSequenceController wardrobeSequence;
         {
             umbrellaMan.SetActive(true);
         }
-
+        if (postProcessingController != null && umbrellaFearPreset != null)
+        {
+            postProcessingController.TransitionToPreset(
+                umbrellaFearPreset,
+                umbrellaTransitionDuration
+            );
+        }
+        if (postProcessingController != null)
+        {
+            postProcessingController.StartPulse();
+        }
 
         if (umbrellaAppearLeadTime > 0f)
         {
@@ -949,6 +967,10 @@ private IEnumerator DropCement()
 
     private void RestorePresentState()
     {
+        if (postProcessingController != null)
+        {
+            postProcessingController.StopPulse();
+        }
         StopConstructionSound();
         SetFlashbackLighting(false);
 
