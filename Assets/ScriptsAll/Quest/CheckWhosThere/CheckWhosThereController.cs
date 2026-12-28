@@ -317,63 +317,95 @@ private IEnumerator PlayFirstPersonWake()
         StartCoroutine(WakeRoutine());
     }
 
-    private IEnumerator WakeRoutine()
-    {
-        LockPlayer();
-        if (QuestManagerV2.Instance.questUI != null)
-        {
-            QuestManagerV2.Instance.questUI.HideDuringTransition();
-        }
-
-
-        SetDoorHighlight(false);
-
-        cameraFade.SetFadeImageActive(true);
-        cameraFade.SetFadeAlpha(1f);
-
-        yield return new WaitForSeconds(blackScreenDuration);
-
-        // Prepare the apartment while the screen is black.
-        PrepareApartment();
-
-        TeleportPlayer(wakeSpawnPoint);
-        yield return PlayFirstPersonWake();
-
-        Debug.Log("[CheckWho] Wake-up cinematic finished.");
-
-        DialogueCameraSystem previousCameraSystem =
-            dialogueManager.currentCameraSystem;
-
-        // Monologue must remain in first person.
-        dialogueManager.currentCameraSystem = null;
-
-        waitingForKnock = false;
-
-SpawnLester();
-PlayKnock();
-
-readyForInteraction = true;
-
-QuestManagerV2 manager =
-    QuestManagerV2.Instance;
-
-if (!manager.ActivateQuestByID(questID, true))
+ private IEnumerator WakeRoutine()
 {
-    Debug.LogError(
-        "[CheckWho] Quest not found: " + questID
-    );
+    LockPlayer();
 
-    UnlockPlayer();
-    yield break;
-}
+    waitingForKnock = true;
+    readyForInteraction = false;
 
-SetDoorHighlight(true);
+    QuestManagerV2 manager =
+        QuestManagerV2.Instance;
 
-UnlockPlayer();
-
-Debug.Log("[CheckWho] Quest activated.");
+    if (manager.questUI != null)
+    {
+        manager.questUI.HideDuringTransition();
     }
 
+    SetDoorHighlight(false);
+
+    // Keep the screen black.
+    cameraFade.SetFadeImageActive(true);
+    cameraFade.SetFadeAlpha(1f);
+
+    // Prepare everything before showing the scene.
+    PrepareApartment();
+
+    // Teleport immediately while the screen is black.
+    TeleportPlayer(wakeSpawnPoint);
+
+    Debug.Log("[CheckWho] Player placed at WakeSpawnPoint.");
+
+    yield return new WaitForSeconds(
+        blackScreenDuration
+    );
+
+    // First-person wake-up animation.
+    yield return PlayFirstPersonWake();
+
+    Debug.Log("[CheckWho] Wake-up cinematic finished.");
+
+    DialogueCameraSystem previousCameraSystem =
+        dialogueManager.currentCameraSystem;
+
+    // Monologue without cinematic camera switching.
+    dialogueManager.currentCameraSystem = null;
+
+    dialogueManager.StartDialogue(wakeMonologue);
+
+    while (dialogueManager.IsDialogueActive())
+    {
+        yield return null;
+    }
+
+    // Wait until the dialogue UI disappears.
+    while (dialogueManager.dialoguePanel != null &&
+           dialogueManager.dialoguePanel.activeInHierarchy)
+    {
+        yield return null;
+    }
+
+    dialogueManager.currentCameraSystem =
+        previousCameraSystem;
+
+    Debug.Log("[CheckWho] Wake-up monologue completed.");
+
+    // Lester is waiting behind the entrance door.
+    SpawnLester();
+
+    waitingForKnock = false;
+    readyForInteraction = true;
+
+    // Activate the quest in DanielDream.
+    if (!manager.ActivateQuestByID(questID, true))
+    {
+        Debug.LogError(
+            "[CheckWho] Quest not found: " + questID
+        );
+
+        UnlockPlayer();
+        yield break;
+    }
+
+    SetDoorHighlight(true);
+
+    UnlockPlayer();
+
+    Debug.Log("[CheckWho] Quest activated: " + questID);
+
+    // Knock immediately after the monologue.
+    PlayKnock();
+}
     private void PrepareApartment()
     {
         if (nightSkybox != null)
