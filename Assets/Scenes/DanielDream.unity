@@ -17626,6 +17626,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1501115573}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: dbd4318e9ac851b48aca139f9fed19d3,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1501115579}
   m_SourcePrefab: {fileID: 100100000, guid: dbd4318e9ac851b48aca139f9fed19d3, type: 3}
 --- !u!1 &253509427 stripped
 GameObject:
@@ -26144,6 +26148,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 1287488717}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f2fce4201bd6db84f95910f9da2dcc6c,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1287488723}
   m_SourcePrefab: {fileID: 100100000, guid: f2fce4201bd6db84f95910f9da2dcc6c, type: 3}
 --- !u!1 &488082597 stripped
 GameObject:
@@ -38312,6 +38320,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 645915198}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4708f48f96046364e81bb6728068e06e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 645915204}
   m_SourcePrefab: {fileID: 100100000, guid: 4708f48f96046364e81bb6728068e06e, type: 3}
 --- !u!4 &645915196 stripped
 Transform:
@@ -38341,7 +38353,7 @@ MonoBehaviour:
   isBlocked: 1
   outlineAllChildren: 1
   rendererRoot: {fileID: 0}
-  limitOutlineDistance: 0
+  limitOutlineDistance: 1
   playerCamera: {fileID: 1031702340}
   outlineDistance: 2
 --- !u!65 &645915199
@@ -38378,13 +38390,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetID: PROOF_PORTRAIT
-  pulse: {fileID: 0}
+  pulse: {fileID: 645915204}
   outline: {fileID: 645915198}
   heldPositionOffset: {x: 0, y: 0, z: 0}
   heldRotationOffset: {x: 0, y: 0, z: 0}
-  materialReplacements: []
-  vfxPoint: {fileID: 5444619554978332109, guid: 7c33cd3fff7bb3b43a2ee0104a32a909,
-    type: 3}
+  materialReplacements:
+  - renderer: {fileID: 645915202}
+    materialIndex: 0
+    transformedMaterial: {fileID: 2100000, guid: acbb59650e3719546991d39df6c91259,
+      type: 2}
+  vfxPoint: {fileID: 0}
 --- !u!54 &645915201
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -38412,6 +38427,26 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 3
+--- !u!23 &645915202 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 4708f48f96046364e81bb6728068e06e,
+    type: 3}
+  m_PrefabInstance: {fileID: 645915195}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &645915204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645915197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974602c875ece8a4b9c4482c7dc4895c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pulseMaterial: {fileID: 2100000, guid: 96b60543769f1194c9473587635bf42d, type: 2}
+  active: 0
 --- !u!1 &649499057
 GameObject:
   m_ObjectHideFlags: 0
@@ -38515,27 +38550,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1226015292}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &649802437
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 649802435}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.10830754, y: 0.112849265, z: 0.10737397}
-  m_Center: {x: 0.003865987, y: 0.005764503, z: -0.002501659}
 --- !u!114 &649802438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38552,7 +38566,7 @@ MonoBehaviour:
   isBlocked: 1
   outlineAllChildren: 1
   rendererRoot: {fileID: 0}
-  limitOutlineDistance: 0
+  limitOutlineDistance: 1
   playerCamera: {fileID: 1031702340}
   outlineDistance: 2
 --- !u!65 &649802439
@@ -38589,13 +38603,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetID: PROOF_MUG
-  pulse: {fileID: 0}
+  pulse: {fileID: 649802444}
   outline: {fileID: 649802438}
   heldPositionOffset: {x: 0, y: 0, z: 0}
   heldRotationOffset: {x: 0, y: 0, z: 0}
-  materialReplacements: []
-  vfxPoint: {fileID: 5444619554978332109, guid: 7c33cd3fff7bb3b43a2ee0104a32a909,
-    type: 3}
+  materialReplacements:
+  - renderer: {fileID: 649802442}
+    materialIndex: 0
+    transformedMaterial: {fileID: 2100000, guid: b091a2ecbeb50704bb498661ff8465df,
+      type: 2}
+  vfxPoint: {fileID: 0}
 --- !u!54 &649802441
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -38623,6 +38640,26 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 3
+--- !u!23 &649802442 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: d7d90b7279532c54db5c95b2a5230a39,
+    type: 3}
+  m_PrefabInstance: {fileID: 1226015292}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &649802444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649802435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974602c875ece8a4b9c4482c7dc4895c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pulseMaterial: {fileID: 2100000, guid: 96b60543769f1194c9473587635bf42d, type: 2}
+  active: 0
 --- !u!4 &654106795 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a9c8a0de15cc42e47ac76fa68aabfd2e,
@@ -46924,7 +46961,7 @@ MonoBehaviour:
   questID: Q_PROVE_IDENTITY
   player: {fileID: 1805414490}
   interaction: {fileID: 1805414489}
-  lester: {fileID: 665139553}
+  lester: {fileID: 2088934167}
   proofs:
   - {fileID: 649802440}
   - {fileID: 1287488719}
@@ -46934,7 +46971,8 @@ MonoBehaviour:
   transformationDistance: 1.8
   materialChangeDelay: 0.45
   transformationDuration: 1.2
-  transformationVfx: {fileID: 0}
+  transformationVfx: {fileID: 7652326773182124860, guid: 7c33cd3fff7bb3b43a2ee0104a32a909,
+    type: 3}
   transformationSound:
     Guid:
       Data1: 0
@@ -58543,10 +58581,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d7d90b7279532c54db5c95b2a5230a39,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 649802437}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d7d90b7279532c54db5c95b2a5230a39,
-        type: 3}
-      insertIndex: -1
       addedObject: {fileID: 649802441}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d7d90b7279532c54db5c95b2a5230a39,
         type: 3}
@@ -58560,6 +58594,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 649802438}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d7d90b7279532c54db5c95b2a5230a39,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 649802444}
   m_SourcePrefab: {fileID: 100100000, guid: d7d90b7279532c54db5c95b2a5230a39, type: 3}
 --- !u!4 &1226429386 stripped
 Transform:
@@ -61178,7 +61216,7 @@ MonoBehaviour:
   isBlocked: 1
   outlineAllChildren: 1
   rendererRoot: {fileID: 0}
-  limitOutlineDistance: 0
+  limitOutlineDistance: 1
   playerCamera: {fileID: 1031702340}
   outlineDistance: 2
 --- !u!65 &1287488718
@@ -61215,13 +61253,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetID: PROOF_PASSPORT
-  pulse: {fileID: 0}
+  pulse: {fileID: 1287488723}
   outline: {fileID: 1287488717}
   heldPositionOffset: {x: 0, y: 0, z: 0}
   heldRotationOffset: {x: 0, y: 0, z: 0}
-  materialReplacements: []
-  vfxPoint: {fileID: 5444619554978332109, guid: 7c33cd3fff7bb3b43a2ee0104a32a909,
-    type: 3}
+  materialReplacements:
+  - renderer: {fileID: 1287488721}
+    materialIndex: 0
+    transformedMaterial: {fileID: 2100000, guid: 037d6d2b5ce794a4396df9829134f11b,
+      type: 2}
+  vfxPoint: {fileID: 0}
 --- !u!54 &1287488720
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -61249,6 +61290,26 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 3
+--- !u!23 &1287488721 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: f2fce4201bd6db84f95910f9da2dcc6c,
+    type: 3}
+  m_PrefabInstance: {fileID: 488082596}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1287488723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488082597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974602c875ece8a4b9c4482c7dc4895c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pulseMaterial: {fileID: 2100000, guid: 96b60543769f1194c9473587635bf42d, type: 2}
+  active: 0
 --- !u!1001 &1293352835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68776,7 +68837,7 @@ MonoBehaviour:
   isBlocked: 1
   outlineAllChildren: 1
   rendererRoot: {fileID: 0}
-  limitOutlineDistance: 0
+  limitOutlineDistance: 1
   playerCamera: {fileID: 1031702340}
   outlineDistance: 2
 --- !u!65 &1501115574
@@ -68813,13 +68874,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetID: PROOF_WORK_ID
-  pulse: {fileID: 0}
+  pulse: {fileID: 1501115579}
   outline: {fileID: 1501115573}
   heldPositionOffset: {x: 0, y: 0, z: 0}
   heldRotationOffset: {x: 0, y: 0, z: 0}
-  materialReplacements: []
-  vfxPoint: {fileID: 5444619554978332109, guid: 7c33cd3fff7bb3b43a2ee0104a32a909,
-    type: 3}
+  materialReplacements:
+  - renderer: {fileID: 1501115577}
+    materialIndex: 0
+    transformedMaterial: {fileID: 2100000, guid: 9c93c7045db16904597f8e185ab55329,
+      type: 2}
+  vfxPoint: {fileID: 0}
 --- !u!54 &1501115576
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -68847,6 +68911,26 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 3
+--- !u!23 &1501115577 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: dbd4318e9ac851b48aca139f9fed19d3,
+    type: 3}
+  m_PrefabInstance: {fileID: 253509426}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1501115579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253509427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974602c875ece8a4b9c4482c7dc4895c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pulseMaterial: {fileID: 2100000, guid: 96b60543769f1194c9473587635bf42d, type: 2}
+  active: 0
 --- !u!1 &1504173416 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cae8512a611bfff4cb59f5650f5eb377,
@@ -89570,7 +89654,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1805414481}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c5b23e38bdf2e4c44ba39fa282d7d111, type: 3}
   m_Name: 
@@ -89835,7 +89919,7 @@ MonoBehaviour:
   defaultFOV: 60
   zoomFOV: 45
   zoomSpeed: 2
-  proveIdentity: {fileID: 0}
+  proveIdentity: {fileID: 879490754}
 --- !u!143 &1805414491
 CharacterController:
   m_ObjectHideFlags: 0
