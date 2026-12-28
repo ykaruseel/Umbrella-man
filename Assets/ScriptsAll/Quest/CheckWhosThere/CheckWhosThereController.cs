@@ -130,6 +130,20 @@ public sealed class CheckWhosThereController : MonoBehaviour
         L("Lester", "Alright. I'll wait here.")
     };
 
+
+    [Header("Dream scene startup")]
+[SerializeField]
+private bool startDreamSequenceOnLoad;
+
+[SerializeField]
+private bool testWakeDirectlyInEditor;
+
+[Header("First person wake-up")]
+[SerializeField] private float wakeDuration = 1.6f;
+[SerializeField] private float wakeCameraDrop = 0.65f;
+[SerializeField] private float wakeStartPitch = -35f;
+
+
     private bool introStarted;
     private bool waitingForKnock;
     private bool readyForInteraction;
@@ -151,6 +165,85 @@ public sealed class CheckWhosThereController : MonoBehaviour
             sentence = sentence
         };
     }
+
+    private void Start()
+{
+    if (!startDreamSequenceOnLoad)
+        return;
+
+    if (QuestDebugConsole.IsCheckpointRestorePending)
+        return;
+
+    bool arrivedFromEscape =
+        SceneTransitionState.HasPendingTransition &&
+        SceneTransitionState.SpawnPointID ==
+        "DanielDreamWake";
+
+    if (arrivedFromEscape)
+    {
+        SceneTransitionState.Clear();
+        BeginAfterEscape();
+    }
+#if UNITY_EDITOR
+    else if (testWakeDirectlyInEditor)
+    {
+        BeginAfterEscape();
+    }
+#endif
+}
+
+private IEnumerator PlayFirstPersonWake()
+{
+    if (player.virtualCam == null)
+    {
+        yield return cameraFade.FadeIn();
+        yield break;
+    }
+
+    Transform cam = player.virtualCam.transform;
+
+    Vector3 standingPosition = cam.localPosition;
+
+    Vector3 sleepingPosition =
+        standingPosition + Vector3.down * wakeCameraDrop;
+
+    player.GetRotation(out float yaw, out _);
+
+    cam.localPosition = sleepingPosition;
+    player.SetRotation(yaw, wakeStartPitch);
+
+    yield return cameraFade.FadeIn();
+
+    float elapsed = 0f;
+    float duration = Mathf.Max(0.01f, wakeDuration);
+
+    while (elapsed < duration)
+    {
+        elapsed += Time.deltaTime;
+
+        float t = Mathf.SmoothStep(
+            0f, 1f,
+            Mathf.Clamp01(elapsed / duration)
+        );
+
+        cam.localPosition = Vector3.Lerp(
+            sleepingPosition,
+            standingPosition,
+            t
+        );
+
+        player.SetRotation(
+            yaw,
+            Mathf.Lerp(wakeStartPitch, 0f, t)
+        );
+
+        yield return null;
+    }
+
+    cam.localPosition = standingPosition;
+    player.SetRotation(yaw, 0f);
+}
+
 
     private void Awake()
     {
@@ -244,14 +337,7 @@ public sealed class CheckWhosThereController : MonoBehaviour
         PrepareApartment();
 
         TeleportPlayer(wakeSpawnPoint);
-
-        if (cameraSequence != null)
-        {
-            yield return cameraSequence.PlayWakeAfterEscape();
-        }
-
-        // Safe fallback if the camera path was not available.
-        yield return cameraFade.FadeIn();
+        yield return PlayFirstPersonWake();
 
         Debug.Log("[CheckWho] Wake-up cinematic finished.");
 
@@ -261,47 +347,31 @@ public sealed class CheckWhosThereController : MonoBehaviour
         // Monologue must remain in first person.
         dialogueManager.currentCameraSystem = null;
 
-        dialogueManager.StartDialogue(wakeMonologue);
-
-        while (dialogueManager.IsDialogueActive())
-        {
-            yield return null;
-        }
-
-        dialogueManager.currentCameraSystem =
-            previousCameraSystem;
-
-        UnlockPlayer();
-
-        waitingForKnock = true;
-
-        Debug.Log(
-            "[CheckWho] Monologue finished. Waiting for knock."
-        );
-
-        yield return new WaitForSeconds(delayBeforeKnock);
-
         waitingForKnock = false;
 
-        SpawnLester();
+SpawnLester();
+PlayKnock();
 
-        PlayKnock();
+readyForInteraction = true;
 
-        readyForInteraction = true;
+QuestManagerV2 manager =
+    QuestManagerV2.Instance;
 
-        // Escape has already been completed,
-        // but the next quest was deferred.
-        QuestManagerV2.Instance.AdvanceCompletedQuest();
+if (!manager.ActivateQuestByID(questID, true))
+{
+    Debug.LogError(
+        "[CheckWho] Quest not found: " + questID
+    );
 
-        // ActivateNextQuest waits one frame.
-        while (!QuestManagerV2.Instance.IsQuestActive(questID))
-        {
-            yield return null;
-        }
+    UnlockPlayer();
+    yield break;
+}
 
-        SetDoorHighlight(true);
+SetDoorHighlight(true);
 
-        Debug.Log("[CheckWho] Quest activated.", this);
+UnlockPlayer();
+
+Debug.Log("[CheckWho] Quest activated.");
     }
 
     private void PrepareApartment()
@@ -497,7 +567,7 @@ public sealed class CheckWhosThereController : MonoBehaviour
 
         // Wait for the camera switch to gameplay.
         yield return new WaitForEndOfFrame();
-
+        poseLock.End();
         danielModel.SetActive(false);
 
         danielModel.transform.SetPositionAndRotation(

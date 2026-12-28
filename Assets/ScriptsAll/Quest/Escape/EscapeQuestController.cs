@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public sealed class EscapeQuestController : MonoBehaviour
 {
@@ -59,9 +60,9 @@ public sealed class EscapeQuestController : MonoBehaviour
         [Header("Damage feedback")]
     [SerializeField] private HitEffect hitEffect;
 
-    [Header("Next story sequence")]
+    [Header("Next story scene")]
     [SerializeField]
-    private CheckWhosThereController checkWhosThere;
+    private string nextSceneName = "DanielDream";
 
     private CharacterController cc;
 
@@ -484,6 +485,14 @@ public sealed class EscapeQuestController : MonoBehaviour
             return;
 
         running = false;
+        if (!Application.CanStreamedLevelBeLoaded(nextSceneName))
+        {
+            Debug.LogError(
+                "[Escape] Scene is not in Build Profiles: " +
+                nextSceneName
+            );
+            return;
+        }
 
         StartCoroutine(CollapseRoutine());
     }
@@ -598,28 +607,32 @@ public sealed class EscapeQuestController : MonoBehaviour
         completionTargetID,
         GoalType.ReachPoint))
 {
-    QuestManagerV2.Instance.ProcessAction(
+    QuestManagerV2 manager = QuestManagerV2.Instance;
+
+if (manager != null &&
+    manager.IsGoalRequired(
+        completionTargetID,
+        GoalType.ReachPoint))
+{
+    manager.ProcessAction(
         completionTargetID,
         GoalType.ReachPoint,
         true
     );
 
-    Debug.Log(
-        "[Escape] Completed. Starting wake-up sequence.",
-        this
+    SceneTransitionState.Prepare(
+        "DanielDreamWake",
+        "Q_CHECK_WHO",
+        false
     );
 
-    if (checkWhosThere != null)
-    {
-        checkWhosThere.BeginAfterEscape();
-    }
-    else
-    {
-        Debug.LogError(
-            "[Escape] Check Whos There controller is missing!",
-            this
-        );
-    }
+    Debug.Log("[Escape] Loading DanielDream.");
+
+    yield return SceneManager.LoadSceneAsync(
+        nextSceneName,
+        LoadSceneMode.Single
+    );
+}
 
         }
 

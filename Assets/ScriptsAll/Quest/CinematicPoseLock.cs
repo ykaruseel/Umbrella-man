@@ -1,5 +1,7 @@
 using UnityEngine;
 
+
+[DefaultExecutionOrder(10000)]
 public sealed class CinematicPoseLock : MonoBehaviour
 {
     private Transform standPoint;
