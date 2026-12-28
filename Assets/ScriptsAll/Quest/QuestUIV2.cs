@@ -11,9 +11,13 @@ public class QuestUIV2 : MonoBehaviour
     void Start() => canvasGroup.alpha = 0;
 
     private bool hiddenForDemo = false;
+    private bool keepVisibleForCurrentQuest;
 
     public void ShowNewQuest(QuestData quest)
 {
+    keepVisibleForCurrentQuest =
+    quest.keepVisibleWhileActive;
+
     hiddenDuringTransition = false;
 
     questText.text = quest.GetTitleWithProgress();
@@ -50,6 +54,9 @@ public class QuestUIV2 : MonoBehaviour
 
     public void ToggleQuest()
     {
+        if (keepVisibleForCurrentQuest)
+    return;
+    
         if (hiddenDuringTransition)
     return;
     

@@ -220,11 +220,13 @@ public class QuestManagerV2 : MonoBehaviour
     nextQuest.isActive = true;
     ApplyQuestSceneState(nextQuest);
 
-    RuntimeManager.PlayOneShot(
-        questCompletedSound
-    );
+   if (!questCompletedSound.IsNull)
+{
+    RuntimeManager.PlayOneShot(questCompletedSound);
+}
 
-    if (nextQuest.questID == "Q_CHECK_WHO")
+if (nextQuest.questID == "Q_CHECK_WHO" ||
+    nextQuest.questID == "Q_PROVE_IDENTITY")
 {
     questUI.ShowNewQuest(nextQuest);
 }

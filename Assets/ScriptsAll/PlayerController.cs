@@ -79,6 +79,10 @@ public class PlayerController : MonoBehaviour
 
     private ObjectInteraction objectInteraction;
 
+    [Header("Prove Who You Are")]
+    [SerializeField]
+    private ProveIdentityController proveIdentity;
+
     void Start()
     {
         isGameEnded = false;
@@ -469,6 +473,13 @@ public class PlayerController : MonoBehaviour
             interactionLayerMask,
             QueryTriggerInteraction.Collide
         );
+        if (proveIdentity != null &&
+            proveIdentity.TryHandleInteraction(
+                hitSomething ? hit.collider : null
+            ))
+        {
+            return;
+        }
                 
         if (hitSomething &&
         !objectInteraction.IsHoldingObject())

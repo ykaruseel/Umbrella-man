@@ -249,6 +249,11 @@ public class ObjectInteraction : MonoBehaviour
             Physics.IgnoreCollision(objCollider, playerController, false);
         isInteracting = false;
     }
+
+    public GameObject GetHeldObject()
+{
+    return heldObject;
+}
 }
 
 

@@ -80,6 +80,26 @@ public class QuestData : ScriptableObject
 
     public string GetTitleWithProgress()
     {
+
+    if (questID == "Q_PROVE_IDENTITY")
+{
+    string result = title;
+
+    if (!completedTargets.Contains("PROOF_WORK_ID"))
+        result += "\n<size=75%>Find your work ID badge</size>";
+
+    if (!completedTargets.Contains("PROOF_PASSPORT"))
+        result += "\n<size=75%>Find your passport</size>";
+
+    if (!completedTargets.Contains("PROOF_MUG"))
+        result += "\n<size=75%>Find the named mug</size>";
+
+    if (!completedTargets.Contains("PROOF_PORTRAIT"))
+        result += "\n<size=75%>Find the portrait with your mother</size>";
+
+    return result;
+}
+
         bool showProgress =
             type == GoalType.CollectItems ||
             (type == GoalType.ReturnItem &&
