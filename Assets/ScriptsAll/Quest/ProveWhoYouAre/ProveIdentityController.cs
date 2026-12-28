@@ -13,6 +13,8 @@ public sealed class ProveIdentityController : MonoBehaviour
     [SerializeField] private PlayerController player;
     [SerializeField] private ObjectInteraction interaction;
     [SerializeField] private Transform lester;
+    [SerializeField] private Transform deliveryPoint;
+
 
     [SerializeField]
     private IdentityProofItem[] proofs;
@@ -61,42 +63,55 @@ public sealed class ProveIdentityController : MonoBehaviour
     }
 
     private void Update()
+{
+    if (!QuestActive)
+        return;
+
+    if (!initialized)
+        InitializeQuest();
+
+    if (busy || allTransformed || Pause.isPaused)
+        return;
+
+    IdentityProofItem held = GetHeldProof();
+
+    // Игрок должен держать один из нужных предметов.
+    if (held == null ||
+        held.IsTransformed ||
+        !IsRegistered(held))
     {
-        if (!QuestActive)
-            return;
-
-        if (!initialized)
-            InitializeQuest();
-
-        if (busy || allTransformed || Pause.isPaused)
-            return;
-
-        IdentityProofItem held = GetHeldProof();
-
-        if (held == null ||
-            held.IsTransformed ||
-            !IsRegistered(held))
-        {
-            return;
-        }
-
-        if (lester == null ||
-            !lester.gameObject.activeInHierarchy)
-        {
-            return;
-        }
-
-        float distance = Vector3.Distance(
-            player.transform.position,
-            lester.position
-        );
-
-        if (distance <= transformationDistance)
-        {
-            StartCoroutine(TransformRoutine(held));
-        }
+        return;
     }
 
+    // Лестер должен присутствовать у двери.
+    if (lester == null ||
+        !lester.gameObject.activeInHierarchy)
+    {
+        return;
+    }
+
+    if (deliveryPoint == null)
+        return;
+
+    // Проверяем расстояние до точки внутри квартиры.
+    Vector3 offset =
+        player.transform.position - deliveryPoint.position;
+
+    // Высота игрока не влияет на проверку.
+    offset.y = 0f;
+
+    float distance = offset.magnitude;
+
+    if (distance <= transformationDistance)
+    {
+        Debug.Log(
+            "[ProveIdentity] Transformation started: " +
+            held.TargetID
+        );
+
+        StartCoroutine(TransformRoutine(held));
+    }
+}
     private void InitializeQuest()
     {
         initialized = true;
@@ -257,16 +272,27 @@ public sealed class ProveIdentityController : MonoBehaviour
         QuestManagerV2 manager =
             QuestManagerV2.Instance;
 
-        if (manager.IsGoalRequired(
-                proof.TargetID,
-                GoalType.ReachPoint) &&
-            proof.TransformItem())
-        {
-            manager.ProcessAction(
-                proof.TargetID,
-                GoalType.ReachPoint
-            );
-        }
+        if (!manager.IsGoalRequired(
+        proof.TargetID,
+        GoalType.ReachPoint))
+{
+    Debug.LogError(
+        "[ProveIdentity] Quest target not found: " +
+        proof.TargetID
+    );
+}
+else if (proof.TransformItem())
+{
+    manager.ProcessAction(
+        proof.TargetID,
+        GoalType.ReachPoint
+    );
+
+    Debug.Log(
+        "[ProveIdentity] Objective completed: " +
+        proof.TargetID
+    );
+}
 
         yield return new WaitForSeconds(
             Mathf.Max(
@@ -319,4 +345,23 @@ public sealed class ProveIdentityController : MonoBehaviour
         if (exitBlocker != null)
             exitBlocker.SetActive(false);
     }
+
+    private void OnDrawGizmosSelected()
+{
+    if (deliveryPoint == null)
+        return;
+
+    Gizmos.color = Color.yellow;
+
+    Gizmos.DrawWireSphere(
+        deliveryPoint.position,
+        transformationDistance
+    );
+
+    Gizmos.DrawSphere(
+        deliveryPoint.position,
+        0.08f
+    );
+}
+
 }

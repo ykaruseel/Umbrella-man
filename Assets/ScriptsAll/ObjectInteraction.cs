@@ -203,6 +203,13 @@ public class ObjectInteraction : MonoBehaviour
         heldObjectRb.useGravity = true;
         heldObjectRb.isKinematic = false;
 
+        if (heldObject.GetComponent<IdentityProofItem>() != null)
+{
+    heldObjectRb.linearVelocity = Vector3.zero;
+    heldObjectRb.angularVelocity = Vector3.zero;
+    heldObjectRb.maxDepenetrationVelocity = 2f;
+}
+
         RuntimeManager.PlayOneShot(dropEvent, transform.position);
 
         StartCoroutine(ReEnableCollisionAfterDelay(heldObject.GetComponent<Collider>(), 1f));
