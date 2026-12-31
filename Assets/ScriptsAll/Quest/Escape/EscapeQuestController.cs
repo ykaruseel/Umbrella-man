@@ -42,6 +42,47 @@ public sealed class EscapeQuestController : MonoBehaviour
     [Header("Post processing")]
     [SerializeField] private Volume escapeVolume;
 
+    [SerializeField]
+private PostProcessingController firePostProcessing;
+
+[SerializeField]
+private PostProcessingPreset firePreset;
+
+[SerializeField]
+private Volume fearVolume;
+
+[SerializeField]
+private PostProcessingController fearPostProcessing;
+
+[SerializeField]
+private PostProcessingPreset fearPreset;
+
+[Header("Fire Effect")]
+[SerializeField] private float fireBlendDuration = 2.5f;
+
+[Range(0f, 1f)]
+[SerializeField] private float initialFireWeight = 0.65f;
+
+[Header("Fear Effect")]
+[SerializeField] private float fearAttackDuration = 0.35f;
+
+[SerializeField] private float fearReleaseDuration = 0.8f;
+
+[SerializeField] private float fearMinimumHold = 0.6f;
+
+[SerializeField] private float fearSoundCooldown = 2f;
+
+[Range(0f, 1f)]
+[SerializeField] private float fearMaxWeight = 1f;
+
+[Range(5f, 80f)]
+[SerializeField] private float fearViewAngle = 30f;
+
+private bool lookingAtUmbrella;
+
+private float lastFearSoundTime;
+
+
     [SerializeField] private Color orangeTint =
         new Color(0.94f, 0.70f, 0.53f);
 
@@ -66,9 +107,6 @@ public sealed class EscapeQuestController : MonoBehaviour
 
     private CharacterController cc;
 
-    private Vignette vignette;
-    private FilmGrain filmGrain;
-    private ColorAdjustments colorAdjustments;
 
     private bool started;
     private bool running;
@@ -107,18 +145,10 @@ public sealed class EscapeQuestController : MonoBehaviour
             cc = player.GetComponent<CharacterController>();
 
         if (escapeVolume != null)
-        {
             escapeVolume.weight = 0f;
 
-            VolumeProfile profile = escapeVolume.profile;
-
-            if (profile != null)
-            {
-                profile.TryGet(out vignette);
-                profile.TryGet(out filmGrain);
-                profile.TryGet(out colorAdjustments);
-            }
-        }
+        if (fearVolume != null)
+            fearVolume.weight = 0f;
 
         if (healthText != null)
             healthText.gameObject.SetActive(false);
@@ -183,6 +213,17 @@ public sealed class EscapeQuestController : MonoBehaviour
 
         // Prepare the existing BasementFireSequence.
         oldManQuest.PrepareFireForEscape();
+        if (firePostProcessing != null &&
+    firePreset != null)
+{
+    firePostProcessing.ApplyPreset(firePreset);
+}
+
+if (fearPostProcessing != null &&
+    fearPreset != null)
+{
+    fearPostProcessing.ApplyPreset(fearPreset);
+}
 
         ResetAttempt(true);
 
@@ -210,6 +251,10 @@ public sealed class EscapeQuestController : MonoBehaviour
 
         umbrellaAppeared = false;
         umbrellaSeen = false;
+        lookingAtUmbrella = false;
+
+lastFearSoundTime = float.NegativeInfinity;
+
 
         if (umbrellaMan != null)
             umbrellaMan.SetActive(false);
@@ -221,11 +266,14 @@ public sealed class EscapeQuestController : MonoBehaviour
         }
 
         UpdateFire();
-
         if (escapeVolume != null)
-            escapeVolume.weight = 1f;
+            escapeVolume.weight = 0f;
 
-        UpdatePostProcessing();
+        if (fearVolume != null)
+            fearVolume.weight = 0f;
+
+        if (hitEffect != null)
+            hitEffect.ResetEffect();
 
         if (healthText != null)
         {
@@ -386,100 +434,136 @@ public sealed class EscapeQuestController : MonoBehaviour
 
         Debug.Log("[Escape] Umbrella Man appeared.", this);
     }
-
-    private void CheckUmbrellaVisibility()
+private bool IsUmbrellaVisible()
+{
+    if (!umbrellaAppeared ||
+        umbrellaMan == null ||
+        !umbrellaMan.activeInHierarchy ||
+        gameplayCamera == null ||
+        umbrellaLookTarget == null)
     {
-        if (!umbrellaAppeared ||
-            umbrellaSeen ||
-            gameplayCamera == null ||
-            umbrellaLookTarget == null)
-        {
-            return;
-        }
-
-        Vector3 target = umbrellaLookTarget.position;
-
-        Vector3 viewport =
-            gameplayCamera.WorldToViewportPoint(target);
-
-        if (viewport.z <= 0f ||
-            viewport.x < 0f ||
-            viewport.x > 1f ||
-            viewport.y < 0f ||
-            viewport.y > 1f)
-        {
-            return;
-        }
-
-        Vector3 direction =
-            target - gameplayCamera.transform.position;
-
-        if (direction.magnitude > viewDistance)
-            return;
-
-        bool blocked = Physics.Raycast(
-            gameplayCamera.transform.position,
-            direction.normalized,
-            direction.magnitude,
-            sightBlockingLayers,
-            QueryTriggerInteraction.Ignore
-        );
-
-        if (blocked)
-            return;
-
-        umbrellaSeen = true;
-
-        fearUntil = Time.time + 1f;
-
-        if (!umbrellaSound.IsNull)
-        {
-            RuntimeManager.PlayOneShot(
-                umbrellaSound,
-                target
-            );
-        }
-
-        Debug.Log("[Escape] Umbrella Man seen.", this);
+        return false;
     }
 
-    private void UpdatePostProcessing()
+    Vector3 target = umbrellaLookTarget.position;
+
+    Vector3 viewport =
+        gameplayCamera.WorldToViewportPoint(target);
+
+    if (viewport.z <= 0f ||
+        viewport.x < 0f ||
+        viewport.x > 1f ||
+        viewport.y < 0f ||
+        viewport.y > 1f)
     {
-        float progress = Mathf.Clamp01(
-            elapsed / Mathf.Max(1f, dizzinessDuration)
-        );
-
-        float pulse =
-            Mathf.Sin(elapsed * 3f) * 0.025f;
-
-        bool fear = Time.time < fearUntil;
-
-        if (vignette != null)
-        {
-            vignette.intensity.value = Mathf.Clamp01(
-                Mathf.Lerp(0.15f, 0.65f, progress)
-                + pulse
-                + (fear ? 0.25f : 0f)
-            );
-        }
-
-        if (filmGrain != null)
-        {
-            filmGrain.intensity.value = Mathf.Clamp01(
-                Mathf.Lerp(0.1f, 0.8f, progress)
-                + pulse
-                + (fear ? 0.2f : 0f)
-            );
-        }
-
-        if (colorAdjustments != null)
-        {
-            colorAdjustments.colorFilter.value =
-                orangeTint;
-        }
+        return false;
     }
 
-    public void ReachExit()
+    Vector3 direction =
+        target - gameplayCamera.transform.position;
+
+    float distance = direction.magnitude;
+
+    if (distance > viewDistance)
+        return false;
+
+    float angle = Vector3.Angle(
+        gameplayCamera.transform.forward,
+        direction
+    );
+
+    if (angle > fearViewAngle)
+        return false;
+
+    bool blocked = Physics.Raycast(
+        gameplayCamera.transform.position,
+        direction.normalized,
+        distance,
+        sightBlockingLayers,
+        QueryTriggerInteraction.Ignore
+    );
+
+    return !blocked;
+}
+  private void CheckUmbrellaVisibility()
+{
+    bool visible = IsUmbrellaVisible();
+
+    if (visible && !lookingAtUmbrella)
+    {
+        fearUntil = Time.time + fearMinimumHold;
+
+        if (Time.time - lastFearSoundTime >=
+            fearSoundCooldown)
+        {
+            if (!umbrellaSound.IsNull)
+            {
+                RuntimeManager.PlayOneShot(
+                    umbrellaSound,
+                    umbrellaLookTarget.position
+                );
+            }
+
+            lastFearSoundTime = Time.time;
+        }
+
+        Debug.Log("[Escape] Umbrella eye contact.");
+    }
+
+    lookingAtUmbrella = visible;
+}    
+
+
+private void UpdatePostProcessing()
+{
+    if (escapeVolume != null)
+    {
+        float startupProgress = Mathf.Clamp01(
+            elapsed /
+            Mathf.Max(0.01f, fireBlendDuration)
+        );
+
+        float dizzinessProgress = Mathf.Clamp01(
+            elapsed /
+            Mathf.Max(1f, dizzinessDuration)
+        );
+
+        float fireWeight = Mathf.Lerp(
+            initialFireWeight,
+            1f,
+            dizzinessProgress
+        );
+
+        escapeVolume.weight =
+            Mathf.SmoothStep(
+                0f,
+                fireWeight,
+                startupProgress
+            );
+    }
+
+    if (fearVolume != null)
+    {
+        bool fearActive =
+            lookingAtUmbrella ||
+            Time.time < fearUntil;
+
+        float targetWeight = fearActive
+            ? fearMaxWeight
+            : 0f;
+
+        float duration = fearActive
+            ? fearAttackDuration
+            : fearReleaseDuration;
+
+        fearVolume.weight = Mathf.MoveTowards(
+            fearVolume.weight,
+            targetWeight,
+            Time.deltaTime /
+            Mathf.Max(0.01f, duration)
+        );
+    }
+}    public void ReachExit()
     {
         if (!IsRunning)
             return;
@@ -511,14 +595,14 @@ public sealed class EscapeQuestController : MonoBehaviour
                 ? player.virtualCam.transform.localPosition
                 : Vector3.zero;
 
-        float initialVignette =
-            vignette != null
-                ? vignette.intensity.value
+        float initialFireWeight =
+            escapeVolume != null
+                ? escapeVolume.weight
                 : 0f;
 
-        float initialGrain =
-            filmGrain != null
-                ? filmGrain.intensity.value
+        float initialFearWeight =
+            fearVolume != null
+                ? fearVolume.weight
                 : 0f;
 
         cameraFade.SetFadeAlpha(0f);
@@ -551,22 +635,22 @@ public sealed class EscapeQuestController : MonoBehaviour
                     + Vector3.down * collapseDrop * t;
             }
 
-            if (vignette != null)
+            if (escapeVolume != null)
             {
-                vignette.intensity.value =
-                    Mathf.Lerp(initialVignette, 1f, t);
+                escapeVolume.weight = Mathf.Lerp(
+                    initialFireWeight,
+                    1f,
+                    t
+                );
             }
 
-            if (filmGrain != null)
+            if (fearVolume != null)
             {
-                filmGrain.intensity.value =
-                    Mathf.Lerp(initialGrain, 1f, t);
-            }
-
-            if (colorAdjustments != null)
-            {
-                colorAdjustments.colorFilter.value =
-                    Color.Lerp(orangeTint, Color.white, t);
+                fearVolume.weight = Mathf.Lerp(
+                    initialFearWeight,
+                    0f,
+                    t
+                );
             }
 
             cameraFade.SetFadeAlpha(t);
@@ -587,6 +671,12 @@ public sealed class EscapeQuestController : MonoBehaviour
 
         if (escapeVolume != null)
             escapeVolume.weight = 0f;
+        
+        if (fearVolume != null)
+            fearVolume.weight = 0f;
+
+        if (hitEffect != null)
+            hitEffect.ResetEffect();
 
         if (fireLoopEmitter != null)
             fireLoopEmitter.Stop();
