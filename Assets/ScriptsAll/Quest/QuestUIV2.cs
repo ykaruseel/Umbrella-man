@@ -186,4 +186,32 @@ public void HideDuringTransition()
     isVisible = false;
 }
 
+public IEnumerator ShowFailedQuestRoutine(QuestData quest)
+{
+    StopAllCoroutines();
+
+    hiddenDuringTransition = true;
+    keepVisibleForCurrentQuest = true;
+
+    transform.localScale = Vector3.one;
+
+    isVisible = true;
+
+    canvasGroup.alpha = 1f;
+
+    questText.text = quest.title;
+
+    questText.color = new Color(
+        0.9f,
+        0.12f,
+        0.12f
+    );
+
+    yield return new WaitForSeconds(2f);
+
+    yield return Fade(0f, 0.5f);
+
+    isVisible = false;
+}
+
 }

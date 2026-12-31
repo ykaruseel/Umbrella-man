@@ -200,44 +200,64 @@ public class QuestManagerV2 : MonoBehaviour
 
     yield return null;
 
-    int completedQuestIndex =
-        currentQuestIndex;
+    int completedQuestIndex = currentQuestIndex;
 
-    currentQuestIndex++;
+QuestData completedQuest =
+    questSequence[completedQuestIndex];
 
-    if (currentQuestIndex >= questSequence.Count)
-    {
-        isAdvancingQuest = false;
-        yield break;
-    }
+bool failedIdentityQuest =
+    completedQuest.questID == "Q_PROVE_IDENTITY";
 
-    QuestData completedQuest =
-        questSequence[completedQuestIndex];
-
-    QuestData nextQuest =
-        questSequence[currentQuestIndex];
-
-    nextQuest.isActive = true;
-    ApplyQuestSceneState(nextQuest);
-
-   if (!questCompletedSound.IsNull)
+// Особое визуальное завершение Prove Who You Are.
+if (failedIdentityQuest && questUI != null)
 {
-    RuntimeManager.PlayOneShot(questCompletedSound);
-}
-
-if (nextQuest.questID == "Q_CHECK_WHO" ||
-    nextQuest.questID == "Q_PROVE_IDENTITY")
-{
-    questUI.ShowNewQuest(nextQuest);
-}
-else
-{
-    StartCoroutine(
-        questUI.CompleteAndSwitchRoutine(
-            completedQuest,
-            nextQuest
-        )
+    yield return questUI.ShowFailedQuestRoutine(
+        completedQuest
     );
+}
+
+currentQuestIndex++;
+
+if (currentQuestIndex >= questSequence.Count)
+{
+    isAdvancingQuest = false;
+    yield break;
+}
+
+QuestData nextQuest =
+    questSequence[currentQuestIndex];
+
+nextQuest.isActive = true;
+
+ApplyQuestSceneState(nextQuest);
+
+// Не воспроизводим звук успешного выполнения,
+// если игрок провалил Prove Who You Are.
+if (!failedIdentityQuest &&
+    !questCompletedSound.IsNull)
+{
+    RuntimeManager.PlayOneShot(
+        questCompletedSound
+    );
+}
+
+if (questUI != null)
+{
+    if (failedIdentityQuest ||
+        nextQuest.questID == "Q_CHECK_WHO" ||
+        nextQuest.questID == "Q_PROVE_IDENTITY")
+    {
+        questUI.ShowNewQuest(nextQuest);
+    }
+    else
+    {
+        StartCoroutine(
+            questUI.CompleteAndSwitchRoutine(
+                completedQuest,
+                nextQuest
+            )
+        );
+    }
 }
 
     switch (nextQuest.questID)
