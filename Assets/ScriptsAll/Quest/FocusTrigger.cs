@@ -20,6 +20,9 @@ public class FocusTrigger : MonoBehaviour
     [Header("Events")]
 public UnityEvent beforeComment;
 
+[Header("Control Return")]
+[SerializeField] private float afterCommentDelay = 1f;
+
     
 private void OnTriggerEnter(Collider other)
 {
@@ -103,7 +106,20 @@ private void TryActivateFromTrigger(Collider other)
         }
 
         _playerController.ZoomOut(focusPower);
-        yield return new WaitForSeconds(1f);
+
+while (comments != null &&
+       comments.commentsGO != null &&
+       comments.commentsGO.activeInHierarchy)
+{
+    yield return null;
+}
+
+if (afterCommentDelay > 0f)
+{
+    yield return new WaitForSeconds(
+        afterCommentDelay
+    );
+}
         _playerController.isCinematic = false;
         _playerController.SetCanMove(true);
 

@@ -171,7 +171,7 @@ if (commentsGO == gameObject)
             dialogueText.ForceMeshUpdate();
         }
 
-        StartVoiceForSpeaker(line.speakerName);
+        StartVoiceForSpeaker(line);
 
         int visibleCharacterCount =
             dialogueText != null
@@ -254,25 +254,74 @@ if (commentsGO == gameObject)
         return isDialogueActive;
     }
 
-    private void StartVoiceForSpeaker(string speakerName)
+private void StartVoiceForSpeaker(DialogueLine line)
+{
+    StopCurrentVoice();
+
+    EventReference voiceEvent =
+        !line.voiceEvent.IsNull
+            ? line.voiceEvent
+            : danielVoiceEvent;
+
+    if (playerTransform == null)
     {
-        StopCurrentVoice();
+        PlayerController player =
+            FindFirstObjectByType<PlayerController>();
 
-        EventReference voiceEvent = danielVoiceEvent;
+        if (player != null)
+        {
+            playerTransform = player.transform;
+        }
+    }
 
-        if (voiceEvent.IsNull || playerTransform == null) return;
-
-        currentVoiceInstance = RuntimeManager.CreateInstance(voiceEvent);
-
-        RuntimeManager.AttachInstanceToGameObject(
-            currentVoiceInstance,
-            playerTransform,
-            playerTransform.GetComponent<Rigidbody>()
+    if (voiceEvent.IsNull ||
+        playerTransform == null)
+    {
+        Debug.LogWarning(
+            "[PlayerComments] Missing voice event " +
+            "or player transform: " +
+            gameObject.name,
+            this
         );
 
-        currentVoiceInstance.start();
-        hasActiveVoice = true;
+        return;
     }
+
+    currentVoiceInstance =
+        RuntimeManager.CreateInstance(voiceEvent);
+
+    RuntimeManager.AttachInstanceToGameObject(
+        currentVoiceInstance,
+        playerTransform,
+        playerTransform.GetComponent<Rigidbody>()
+    );
+
+    currentVoiceInstance.start();
+
+    hasActiveVoice = true;
+}
+
+private void OnDisable()
+{
+    StopAllCoroutines();
+
+    StopCurrentVoice();
+
+    isDialogueActive = false;
+    isTyping = false;
+
+    typingCoroutine = null;
+    fadeCoroutine = null;
+    autoCloseCoroutine = null;
+
+    if (PlayerController.playerComments == this)
+    {
+        PlayerController.playerComments = null;
+
+        if (commentsGO != null)
+            commentsGO.SetActive(false);
+    }
+}
 
     private void StopCurrentVoice()
     {

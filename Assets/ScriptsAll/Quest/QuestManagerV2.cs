@@ -518,6 +518,13 @@ private void ApplyQuestSceneState(QuestData quest)
 {
     if (quest == null)
         return;
+    if (QuestEvents.Instance != null)
+{
+    QuestEvents.Instance
+        .SetItemCollectionBasementRestriction(
+            quest.questID == "Q5"
+        );
+}
 
     if (quest.questID == "Q_OLD_MAN" || quest.questID == "Q_ESCAPE")
     {

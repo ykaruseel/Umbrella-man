@@ -110,8 +110,20 @@ private float originalFlickerIntensity;
     private float normalGrain;
     private float normalGrainResponse;
 
+    [Header("Item Collection Restriction")]
+[SerializeField]
+private GameObject itemCollectionSecondBasementBlocker;
 
 
+public void SetItemCollectionBasementRestriction(
+    bool blocked)
+{
+    if (itemCollectionSecondBasementBlocker != null)
+    {
+        itemCollectionSecondBasementBlocker
+            .SetActive(blocked);
+    }
+}
 private void RestoreBasementDoorAfterChase()
 {
     if (doors == null || doors.Count < 3)

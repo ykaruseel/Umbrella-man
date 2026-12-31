@@ -44,6 +44,11 @@ public class IntroTVWorldSequence : MonoBehaviour
     [Header("Daniel")]
     [SerializeField] private GameObject danielVisual;
 
+    [Header("Subtitle Typing")]
+[SerializeField] private float subtitleTypingSpeed = 0.035f;
+
+[SerializeField] private float subtitleMinReadTime = 0.7f;
+
 
     [Header("TV Audio")]
     [SerializeField] private EventReference tvAmbienceEvent;
@@ -123,6 +128,58 @@ private void Update()
         RequestSkip();
     }
 }
+
+private IEnumerator TypeIntroSubtitle(
+    string sentence,
+    float totalDuration)
+{
+    subtitleText.richText = true;
+
+    subtitleText.text = sentence ?? "";
+
+    subtitleText.maxVisibleCharacters = 0;
+
+    subtitleText.ForceMeshUpdate();
+
+    int characterCount =
+        subtitleText.textInfo.characterCount;
+
+    float duration = Mathf.Max(
+        0.1f,
+        totalDuration
+    );
+
+    float typingDuration = Mathf.Min(
+        characterCount * subtitleTypingSpeed,
+        Mathf.Max(
+            0.01f,
+            duration - subtitleMinReadTime
+        )
+    );
+
+    float elapsed = 0f;
+
+    while (elapsed < duration && !skipRequested)
+    {
+        elapsed += Time.unscaledDeltaTime;
+
+        float progress = Mathf.Clamp01(
+            elapsed /
+            Mathf.Max(0.01f, typingDuration)
+        );
+
+        subtitleText.maxVisibleCharacters =
+            Mathf.FloorToInt(
+                characterCount * progress
+            );
+
+        yield return null;
+    }
+
+    subtitleText.maxVisibleCharacters =
+        int.MaxValue;
+}
+
 
 private IEnumerator WaitOrSkip(float seconds)
 {
@@ -252,6 +309,14 @@ private IEnumerator WaitOrSkip(float seconds)
 
         if (subtitleBackground != null)
             subtitleBackground.SetActive(false);
+
+        if (subtitleText != null)
+        {
+            subtitleText.text = string.Empty;
+
+            subtitleText.maxVisibleCharacters =
+                int.MaxValue;
+        }
     }
     public IEnumerator PlaySequence()
     {
@@ -408,6 +473,9 @@ yield return WaitOrSkip(newsLeadIn);
         // Daniel's internal monologue.
         foreach (IntroLine line in lines)
         {
+            if (skipRequested)
+                break;
+
             if (line == null)
                 continue;
 
@@ -428,17 +496,17 @@ yield return WaitOrSkip(newsLeadIn);
                 );
             }
 
-            subtitleText.text = line.subtitle;
-
             if (subtitleBackground != null)
-                subtitleBackground.SetActive(true);
+    subtitleBackground.SetActive(true);
 
-            StartVoice();
+StartVoice();
 
-            yield return WaitOrSkip(
-                Mathf.Max(0.1f, line.duration)
-            );
-
+yield return StartCoroutine(
+    TypeIntroSubtitle(
+        line.subtitle,
+        line.duration
+    )
+);
             ClearIntroSubtitles();
 
             if (skipRequested)
