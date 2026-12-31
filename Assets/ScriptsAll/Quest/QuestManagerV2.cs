@@ -289,12 +289,13 @@ else
             QuestEvents.Instance.QuestEvent5();
             break;
 
-        case "Q7":
+            case "Q7":
                 MusicManager.Instance.StopTrack("UMTheme", false);
+                GramophoneRotation.GramophoneIsPlaying = true;
                 QuestEvents.Instance.QuestEvent7();
-            break;
+                break;
 
-        case "Q9":
+            case "Q9":
                 MusicManager.Instance.StartTrackAtState("UMTheme", 4f);
 
                 StartCoroutine(
