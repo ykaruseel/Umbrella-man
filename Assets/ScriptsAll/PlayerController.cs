@@ -446,6 +446,8 @@ public class PlayerController : MonoBehaviour
 
     void CheckInteractionInput()
     {
+
+        
         if (!canMove || isCinematic)
 {
     return;
@@ -484,6 +486,15 @@ public class PlayerController : MonoBehaviour
         if (hitSomething &&
         !objectInteraction.IsHoldingObject())
             {
+
+MainEntranceExit mainEntranceExit =
+                hit.collider.GetComponentInParent<MainEntranceExit>();
+
+            if (mainEntranceExit != null)
+            {
+                if (mainEntranceExit.TryInteract())
+                    return;
+            }
 
 
 OldManQuestController oldMan =
@@ -526,11 +537,12 @@ if (oldMan != null && oldMan.TryInteract())
                 FinalBrokenDoorInteractable
             >();
 
-        if (finalDoor != null)
-        {
-            finalDoor.TryInteract();
-            return;
-        }
+       if (finalDoor != null &&
+    finalDoor.isActiveAndEnabled &&
+    finalDoor.TryInteract())
+{
+    return;
+}
 
             JanitorNoteInteractable janitorNote =
                 hit.collider.GetComponentInParent<JanitorNoteInteractable>();
@@ -542,14 +554,7 @@ if (oldMan != null && oldMan.TryInteract())
             }
 
 
-            MainEntranceExit mainEntranceExit =
-                hit.collider.GetComponentInParent<MainEntranceExit>();
-
-            if (mainEntranceExit != null)
-            {
-                if (mainEntranceExit.TryInteract())
-                    return;
-            }
+            
             
             TrashStorageDoor trashStorageDoor =
                 hit.collider.GetComponentInParent<TrashStorageDoor>();

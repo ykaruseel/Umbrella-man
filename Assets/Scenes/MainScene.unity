@@ -193319,8 +193319,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5577486, y: 3.888625, z: 4.1504645}
-  m_Center: {x: 0.0033963765, y: 0.21750729, z: 0.0045133824}
+  m_Size: {x: 71.15305, y: 468.80823, z: 422.23712}
+  m_Center: {x: -1.1590062, y: 10.926059, z: -23.324308}
 --- !u!114 &1008007059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193362,25 +193362,6 @@ MonoBehaviour:
   itemID: 
   isPlaced: 0
   CurrentState: 0
---- !u!114 &1008007064
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1008007054}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be00a73c5f7a48d41919d18ae7c56911, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMaterial: {fileID: 2100000, guid: e1e00ced09062ab40bfd0a2f8c486bc7, type: 2}
-  isBlocked: 0
-  outlineAllChildren: 0
-  rendererRoot: {fileID: 0}
-  limitOutlineDistance: 0
-  playerCamera: {fileID: 0}
-  outlineDistance: 2
 --- !u!114 &1008007068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193452,10 +193433,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMaterial: {fileID: 2100000, guid: e1e00ced09062ab40bfd0a2f8c486bc7, type: 2}
   isBlocked: 0
-  outlineAllChildren: 0
+  outlineAllChildren: 1
   rendererRoot: {fileID: 0}
   limitOutlineDistance: 0
-  playerCamera: {fileID: 0}
+  playerCamera: {fileID: 308851623}
   outlineDistance: 2
 --- !u!114 &1008007074
 MonoBehaviour:
@@ -193480,8 +193461,8 @@ MonoBehaviour:
     Path: event:/doors/main_door
   cameraFade: {fileID: 1417256169}
   playerController: {fileID: 332663620}
-  outline: {fileID: 0}
-  pulseHighlight: {fileID: 0}
+  outline: {fileID: 1008007073}
+  pulseHighlight: {fileID: 1008007078}
   collectionController: {fileID: 332663633}
 --- !u!114 &1008007078
 MonoBehaviour:
@@ -352426,10 +352407,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -6458684943681080231, guid: 4ac9fffcc1244734b9da3770130bd15b,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1008007064}
-    - targetCorrespondingSourceObject: {fileID: -6458684943681080231, guid: 4ac9fffcc1244734b9da3770130bd15b,
-        type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1008007063}
     - targetCorrespondingSourceObject: {fileID: -6458684943681080231, guid: 4ac9fffcc1244734b9da3770130bd15b,
         type: 3}
@@ -380389,6 +380366,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 586061150}
     m_Modifications:
+    - target: {fileID: -850752257162305806, guid: ad59007a4792e0d4089a997b3624f0b4,
+        type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 7339b747fcac54e15b4cd090b8ab011e, type: 2}
     - target: {fileID: -8679921383154817045, guid: d12214558f688be40addd4880cacd092,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -380490,11 +380472,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 7339b747fcac54e15b4cd090b8ab011e, type: 2}
     - target: {fileID: 9054966355401513305, guid: d12214558f688be40addd4880cacd092,
-        type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 7339b747fcac54e15b4cd090b8ab011e, type: 2}
-    - target: {fileID: -850752257162305806, guid: ad59007a4792e0d4089a997b3624f0b4,
         type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

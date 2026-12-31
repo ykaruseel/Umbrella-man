@@ -437,81 +437,103 @@ public class CollectionController : MonoBehaviour
     }
 
 
-    private IEnumerator CompleteCollectionRoutine()
+private IEnumerator CompleteCollectionRoutine()
+{
+    bool previousCanPause = Pause.canPause;
+
+    Pause.canPause = false;
+
+    // Блокируем управление ДО затемнения.
+    if (playerController != null)
     {
-        if (cameraFade != null)
-        {
-            yield return StartCoroutine(cameraFade.FadeOut());
-        }
+        playerController.SetCanMove(false);
+        playerController.isCinematic = true;
+        playerController.ResetMovementVelocity();
+    }
 
-        PlayTrashAudio(bagTyingParameterValue);
+    if (cameraFade != null)
+    {
+        yield return StartCoroutine(
+            cameraFade.FadeOut()
+        );
+    }
 
-        if (emptyContainerVisual != null)
-            emptyContainerVisual.SetActive(false);
+    PlayTrashAudio(bagTyingParameterValue);
 
-        if (fullContainerVisual != null)
-        {
-            fullContainerVisual.SetActive(true);
+    if (emptyContainerVisual != null)
+        emptyContainerVisual.SetActive(false);
 
-            fullContainerVisual.transform.localScale =
-                baseFullContainerScale;
-        }
+    if (fullContainerVisual != null)
+    {
+        fullContainerVisual.SetActive(true);
 
+        fullContainerVisual.transform.localScale =
+            baseFullContainerScale;
+    }
 
-        if (blackScreenDuration > 0f)
-        {
-            yield return new WaitForSeconds(
-                blackScreenDuration
-            );
-        }
+    if (blackScreenDuration > 0f)
+    {
+        yield return new WaitForSeconds(
+            blackScreenDuration
+        );
+    }
 
+    if (cameraFade != null)
+    {
+        yield return StartCoroutine(
+            cameraFade.FadeIn()
+        );
+    }
 
-        if (cameraFade != null)
-        {
-            yield return StartCoroutine(
-                cameraFade.FadeIn()
-            );
-        }
-
-
+    try
+    {
         onCollectionCompleted?.Invoke();
+    }
+    catch (System.Exception exception)
+    {
+        Debug.LogException(exception, this);
+    }
 
+    // Комментарий Дэниела.
+    if (completionComment != null)
+    {
+        completionComment.StartDialogue();
 
-        // Daniel comments on the completed cleanup
-        if (completionComment != null)
+        while (completionComment.IsDialogueActive())
         {
-            if (playerController != null)
-            {
-                Pause.canPause = false;
-
-                playerController.isCinematic = true;
-                playerController.SetCanMove(false);
-            }
-
-
-            completionComment.StartDialogue();
-
-            while (completionComment.IsDialogueActive())
-            {
-                yield return null;
-            }
-
-
-            if (playerController != null)
-            {
-                playerController.isCinematic = false;
-                playerController.SetCanMove(true);
-
-                Pause.canPause = true;
-            }
+            yield return null;
         }
+    }
 
-
-        // Only after Daniel's comment,
-        // start Take Out the Trash I.
+    // Завершаем квест после комментария.
+    if (QuestManagerV2.Instance != null)
+    {
         QuestManagerV2.Instance.AdvanceCompletedQuest();
     }
 
+    // Даём QuestManager переключить активный квест.
+    yield return null;
+
+    // Возвращаем движение и камеру.
+    if (playerController != null)
+    {
+        playerController.ResetMovementVelocity();
+
+        playerController.isCinematic = false;
+
+        playerController.SetCanMove(true);
+    }
+
+    Pause.canPause = previousCanPause;
+
+    Debug.Log(
+        "[Collection] Finished. Take Out the Trash active: " +
+        (QuestManagerV2.Instance != null &&
+         QuestManagerV2.Instance.IsQuestActive(
+             "Q_TAKE_OUT_TRASH_1"
+         ))
+    );
+}
 
     private void SetRemainingCollectiblesAvailable(
         bool available)
