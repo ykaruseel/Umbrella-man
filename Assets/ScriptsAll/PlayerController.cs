@@ -83,6 +83,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField]
     private ProveIdentityController proveIdentity;
 
+
+    [Header("Chase Camera Noise")]
+    [SerializeField] private float chaseAmplitude = 2f;
+
+    [SerializeField] private float chaseFrequency = 2f;
+
+    private bool chaseCameraNoise;  
+
+public void SetChaseCameraNoise(bool active)
+{
+    chaseCameraNoise = active;
+}
+
     void Start()
     {
         isGameEnded = false;
@@ -247,8 +260,17 @@ public class PlayerController : MonoBehaviour
         if (cameraNoise == null)
             return;
 
-        float targetAmplitude = shouldUseRunCameraNoise ? runAmplitude : defaultAmplitude;
-        float targetFrequency = shouldUseRunCameraNoise ? runFrequency : defaultFrequency;
+        float targetAmplitude = chaseCameraNoise
+            ? chaseAmplitude
+            : shouldUseRunCameraNoise
+                ? runAmplitude
+                : defaultAmplitude;
+
+        float targetFrequency = chaseCameraNoise
+            ? chaseFrequency
+            : shouldUseRunCameraNoise
+                ? runFrequency
+                : defaultFrequency;
 
         float smooth = 1f - Mathf.Exp(-cameraShakeSmoothness * Time.deltaTime);
 
@@ -692,6 +714,12 @@ if (oldMan != null && oldMan.TryInteract())
         {
             if(hit.collider.CompareTag("Flashlight") && QuestManagerV2.Instance.IsGoalRequired("flashlight", GoalType.ReturnItem))
             {
+                if (QuestEvents.Instance != null &&
+                    !QuestEvents.Instance.FlashlightPickupReady)
+                {
+                    return;
+                }
+
                 hit.transform.gameObject.SetActive(false);
                 flashlight.enabled = true;
                 TutorialManager.Instance.ShowHint(HintType.Flashlight);

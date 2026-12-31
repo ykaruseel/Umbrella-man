@@ -53852,6 +53852,8 @@ MonoBehaviour:
   zoomFOV: 45
   zoomSpeed: 2
   proveIdentity: {fileID: 0}
+  chaseAmplitude: 2
+  chaseFrequency: 2
 --- !u!143 &332663621
 CharacterController:
   m_ObjectHideFlags: 0
@@ -54200,6 +54202,8 @@ MonoBehaviour:
     Path: event:/flashlight/flashlight_reel
   handleIdlePos: {x: 6.574399, y: 0.9165109, z: -4.139363}
   handlePressedPos: {x: 6.574399, y: 0.941, z: -4.139363}
+  equipDuration: 0.35
+  hiddenOffset: {x: 0, y: -0.5, z: 0}
 --- !u!114 &332663633
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265936,6 +265940,10 @@ MonoBehaviour:
   - {fileID: 1797913548}
   - {fileID: 1497614969}
   pulseHighlightsToEnable: {fileID: 1810309428}
+  powerFlickerDuration: 2.5
+  powerFlickerDepth: 0.3
+  powerCommentDelay: 5
+  powerOutageComment: {fileID: 0}
   umbrellaAppearSound:
     Guid:
       Data1: -477751134
@@ -265966,6 +265974,8 @@ MonoBehaviour:
   flickerLight: {fileID: 614190217}
   postProcessVolume: {fileID: 1143986533}
   itemCollectionSecondBasementBlocker: {fileID: 0}
+  basementGramophone: {fileID: 0}
+  basementGramophoneLight: {fileID: 0}
   DanielsModel: {fileID: 2088585049}
 --- !u!114 &1417256169
 MonoBehaviour:
@@ -363825,6 +363835,8 @@ MonoBehaviour:
     Path: 
   handleIdlePos: {x: 0, y: 0, z: 0}
   handlePressedPos: {x: 0, y: 0, z: 0}
+  equipDuration: 0.35
+  hiddenOffset: {x: 0, y: -0.5, z: 0}
 --- !u!114 &1969243945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -364053,6 +364065,8 @@ MonoBehaviour:
   zoomFOV: 45
   zoomSpeed: 2
   proveIdentity: {fileID: 0}
+  chaseAmplitude: 2
+  chaseFrequency: 2
 --- !u!143 &1969243952
 CharacterController:
   m_ObjectHideFlags: 0

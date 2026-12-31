@@ -228,12 +228,21 @@ QuestData nextQuest =
     questSequence[currentQuestIndex];
 
 nextQuest.isActive = true;
+bool internalGramophoneStep =
+    (completedQuest.questID == "Q6" &&
+     nextQuest.questID == "Q7") ||
+
+    (completedQuest.questID == "Q7" &&
+     nextQuest.questID == "Q8") ||
+
+    (completedQuest.questID == "Q8" &&
+     nextQuest.questID == "Q9");
+
 
 ApplyQuestSceneState(nextQuest);
 
-// Не воспроизводим звук успешного выполнения,
-// если игрок провалил Prove Who You Are.
 if (!failedIdentityQuest &&
+    !internalGramophoneStep &&
     !questCompletedSound.IsNull)
 {
     RuntimeManager.PlayOneShot(
@@ -244,11 +253,12 @@ if (!failedIdentityQuest &&
 if (questUI != null)
 {
     if (failedIdentityQuest ||
-        nextQuest.questID == "Q_CHECK_WHO" ||
-        nextQuest.questID == "Q_PROVE_IDENTITY")
-    {
-        questUI.ShowNewQuest(nextQuest);
-    }
+    internalGramophoneStep ||
+    nextQuest.questID == "Q_CHECK_WHO" ||
+    nextQuest.questID == "Q_PROVE_IDENTITY")
+{
+    questUI.ShowNewQuest(nextQuest);
+}
     else
     {
         StartCoroutine(

@@ -81,6 +81,20 @@ public class QuestData : ScriptableObject
     public string GetTitleWithProgress()
     {
 
+        if (questID == "Q7")
+{
+    string result = title;
+
+    if (!completedTargets.Contains("flashlight"))
+    {
+        result +=
+            "\n<size=75%>Take a flashlight with you.</size>";
+    }
+
+    return result;
+}
+
+
     if (questID == "Q_PROVE_IDENTITY")
 {
     string result = title;

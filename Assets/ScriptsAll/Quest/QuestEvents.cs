@@ -54,6 +54,21 @@ public class QuestEvents : MonoBehaviour
     public List<Light> lightsToDisable;
 
     public PulseHighlight pulseHighlightsToEnable;
+    
+[Header("Power Outage Sequence")]
+[SerializeField] private float powerFlickerDuration = 2.5f;
+
+[Range(0f, 0.5f)]
+[SerializeField] private float powerFlickerDepth = 0.3f;
+
+[SerializeField] private float powerCommentDelay = 5f;
+
+[SerializeField] private PlayerComments powerOutageComment;
+
+private bool powerSequenceStarted;
+
+public bool FlashlightPickupReady { get; private set; }
+
 
     [Header("Quest 9-11")]
     [SerializeField] private FMODUnity.EventReference umbrellaAppearSound;
@@ -111,9 +126,26 @@ private float originalFlickerIntensity;
     private float normalGrainResponse;
 
     [Header("Item Collection Restriction")]
-[SerializeField]
-private GameObject itemCollectionSecondBasementBlocker;
+    [SerializeField]
+    private GameObject itemCollectionSecondBasementBlocker;
 
+    [Header("Gramophone Cleanup")]
+    [SerializeField] private GameObject basementGramophone;
+
+    [SerializeField] private GameObject basementGramophoneLight;
+
+private void HideBasementGramophone()
+{
+    GramophoneRotation.GramophoneIsPlaying = false;
+
+    if (basementGramophone != null)
+        basementGramophone.SetActive(false);
+
+    if (basementGramophoneLight != null)
+        basementGramophoneLight.SetActive(false);
+
+    Debug.Log("[Q11] Basement gramophone hidden.");
+}
 
 public void SetItemCollectionBasementRestriction(
     bool blocked)
@@ -411,22 +443,143 @@ private void RestoreNormalPostProcessing()
         }
     }
 
-    public void QuestEvent7()
+public void QuestEvent7()
+{
+    if (powerSequenceStarted)
+        return;
+
+    powerSequenceStarted = true;
+
+    StartCoroutine(PowerOutageRoutine());
+}
+private IEnumerator PowerOutageRoutine()
+{
+    FlashlightPickupReady = false;
+
+    float[] originalIntensities =
+        new float[lightsToDisable.Count];
+
+    for (int i = 0; i < lightsToDisable.Count; i++)
     {
-        foreach (Light light in lightsToDisable)
+        if (lightsToDisable[i] != null)
         {
-            TurnOffPower();
+            originalIntensities[i] =
+                lightsToDisable[i].intensity;
+        }
+    }
+
+    float elapsed = 0f;
+
+    float duration = Mathf.Max(
+        0.1f,
+        powerFlickerDuration
+    );
+
+    // Два плавных приглушения, без резких вспышек.
+    while (elapsed < duration)
+    {
+        elapsed += Time.deltaTime;
+
+        float progress = Mathf.Clamp01(
+            elapsed / duration
+        );
+
+        float wave =
+            (1f - Mathf.Cos(progress * Mathf.PI * 4f))
+            * 0.5f;
+
+        float multiplier =
+            1f - wave * powerFlickerDepth;
+
+        for (int i = 0; i < lightsToDisable.Count; i++)
+        {
+            Light light = lightsToDisable[i];
+
+            if (light != null)
+            {
+                light.intensity =
+                    originalIntensities[i] * multiplier;
+            }
         }
 
+        yield return null;
+    }
+
+    // Плавно уменьшаем яркость до нуля.
+    elapsed = 0f;
+
+    const float fadeDuration = 0.5f;
+
+    while (elapsed < fadeDuration)
+    {
+        elapsed += Time.deltaTime;
+
+        float progress = Mathf.Clamp01(
+            elapsed / fadeDuration
+        );
+
+        for (int i = 0; i < lightsToDisable.Count; i++)
+        {
+            Light light = lightsToDisable[i];
+
+            if (light != null)
+            {
+                light.intensity = Mathf.Lerp(
+                    originalIntensities[i],
+                    0f,
+                    progress
+                );
+            }
+        }
+
+        yield return null;
+    }
+
+    TurnOffPower();
+
+    // Возвращаем исходные значения интенсивности.
+    // Свет остаётся выключенным.
+    for (int i = 0; i < lightsToDisable.Count; i++)
+    {
+        if (lightsToDisable[i] != null)
+        {
+            lightsToDisable[i].intensity =
+                originalIntensities[i];
+        }
+    }
+
+    yield return new WaitForSeconds(
+        powerCommentDelay
+    );
+
+    if (powerOutageComment != null)
+    {
+        powerOutageComment.StartDialogue();
+
+        while (powerOutageComment.IsDialogueActive())
+        {
+            yield return null;
+        }
+    }
+
+    FlashlightPickupReady = true;
+
+    // Подсвечиваем фонарик.
+    if (pulseHighlightsToEnable != null)
+    {
         pulseHighlightsToEnable.Show();
 
-        var outline = pulseHighlightsToEnable.transform.GetComponent<OutlineInteractable>();
+        OutlineInteractable outline =
+            pulseHighlightsToEnable
+                .GetComponent<OutlineInteractable>();
 
         if (outline != null)
         {
             outline.isBlocked = false;
         }
     }
+}
+
 
         public void TurnOffPower()
     {
@@ -507,6 +660,7 @@ private void RestoreNormalPostProcessing()
 
     public IEnumerator QuestEvent10()
     {
+        player.SetChaseCameraNoise(true);
         CharacterController cc = player.transform.GetComponent<CharacterController>();
         if (cc) cc.enabled = true;
         player.SetCanMove(true);
@@ -603,6 +757,8 @@ umbrellaFearCoroutine = StartCoroutine(
 
     // 2. Fade to black
     yield return StartCoroutine(cameraFade.FadeOut());
+    HideBasementGramophone();
+    player.SetChaseCameraNoise(false);
     RestoreBasementDoorAfterChase();
 
     
